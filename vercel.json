@@ -62,6 +62,16 @@
       "permanent": false
     },
     {
+      "source": "/parar",
+      "destination": "https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=parar&ppid=acb225d4-19bd-49a4-9814-5082fdb63179&mt=8",
+      "permanent": false
+    },
+    {
+      "source": "/parar/:ct([a-z0-9-]{2,40})",
+      "destination": "https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=:ct&ppid=acb225d4-19bd-49a4-9814-5082fdb63179&mt=8",
+      "permanent": false
+    },
+    {
       "source": "/c/:creator",
       "destination": "https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=:creator&mt=8",
       "permanent": false
