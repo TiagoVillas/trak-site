@@ -1,13 +1,17 @@
 /**
  * Atribuição por canal na landing.
  *
- * Um link como https://trakapp.com.br/?c=pin faz os botões da App Store
- * saírem com ct=pinterest em vez do ct=LP padrão.
+ * Um link como https://trakapp.com.br/?c=ig faz os botões da App Store
+ * saírem com ct=instagram em vez do ct=LP padrão.
  *
- * Por que existe: os slugs de redirect (/pin, /ig, …) resolvem atribuição
- * em bio de perfil, mas o Pinterest bloqueia como spam link que sai do
- * domínio direto pra loja de app. Então o pin aponta pra uma página real
- * do domínio reivindicado e a atribuição viaja no parâmetro.
+ * Por que existe: os slugs de redirect (/ig, /th, …) mandam direto pra loja
+ * e servem pra bio de perfil; o ?c= leva a pessoa pela página do site sem
+ * perder a atribuição do canal.
+ *
+ * Pinterest: o domínio inteiro está na blocklist desde 15/09/2026
+ * (trak/docs/DECISOES.md), então pin NÃO usa ?c=pin: linka direto pra App
+ * Store com ct=pinterest (ver CLAUDE.md). O `pin` fica na allowlist para
+ * voltar a valer se a apelação liberar o domínio.
  *
  * O canal fica na sessão: se a pessoa navegar pra outra página do site
  * antes de clicar no botão, a atribuição não se perde.
