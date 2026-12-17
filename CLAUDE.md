@@ -39,9 +39,14 @@ qualquer mexida nas páginas com badge.
 Ele está só nas páginas com botão de download (`index`, `habitos-na-tela-de-bloqueio`,
 `rastreador-de-habitos-iphone`). Páginas legais não precisam.
 
-⚠️ O Pinterest bloqueia `trakapp.com.br/pin` **dentro de um pin** (trata o redirect como
-spam). Em post, usar `https://trakapp.com.br/?c=pin`. Os slugs de `vercel.json` seguem
-valendo para link de bio.
+⚠️ **Pin não linka para o site.** O domínio `trakapp.com.br` inteiro está na blocklist do
+Pinterest desde 15/09/2026 (`../trak/docs/DECISOES.md`, entrada de 15/09): vale para
+`/pin` e para `/?c=pin`, não só para o redirect. Enquanto a apelação não sai, o pin
+linka **direto para a App Store com `ct=pinterest`**: o link é o destino do `/pin` em
+`vercel.json`; os pins de corrida usam a variante com o `ppid` da página Corrida
+(`../trak/marketing/fatos-do-app.md`, tabela de links). Se a apelação liberar, os pins
+voltam para o site. Os slugs de `vercel.json` seguem valendo para link de bio nas
+outras redes.
 
 ## Página nova: a lista completa
 
