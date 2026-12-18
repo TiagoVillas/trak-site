@@ -1,0 +1,203 @@
+/**
+ * Medição do site: até que parte da página as pessoas chegam, o que tocam e
+ * de que canal vieram. Vai para o PostHog, no mesmo projeto do app.
+ *
+ * Desenho e porquês: trak/docs/superpowers/specs/2026-12-18-medicao-do-site-design.md
+ *
+ * O que nunca muda aqui:
+ * - sem cookies e sem guardar nada para medir. A única escrita no aparelho é
+ *   a escolha "Não medir este aparelho";
+ * - /strava/callback e /google/callback recebem código de login na URL: o
+ *   script não entra nelas, e se entrar por engano não carrega nada;
+ * - do endereço da página, nada depois do ? ou do # sai do navegador.
+ *
+ * Trocar a versão da biblioteca exige o integrity novo e rodar a prova:
+ * scripts/prova_medir.mjs.
+ */
+(function () {
+  'use strict';
+
+  var BIBLIOTECA = 'https://us-assets.i.posthog.com/static/1.467.1/array.js';
+  var INTEGRITY = 'sha384-ncoeNw9O2trcqV1rYvldFsQ4ezZrByBEacZKmaOcD1LuU8zQpGovlPlSgoMlYCa+';
+  // Chave de envio, pública por natureza: só manda evento, não lê nada.
+  var CHAVE = 'phc_pcnF4bGLF5arVE7GWUc4jAE8bijFbsvYj9cMGzohPxGV';
+  var MARCA = 'trak_nao_medir';
+
+  // Campos que um parâmetro da URL com o mesmo nome não pode apagar.
+  var PROTEGIDOS = ['token', 'distinct_id', 'title', 'section', 'position', 'ct', 'question'];
+
+  var local = window.location;
+  var ehSite = local.hostname === 'trakapp.com.br' || /\.vercel\.app$/.test(local.hostname);
+  if (!ehSite || /^\/(strava|google)\/callback/.test(local.pathname)) return;
+
+  var biblioteca = null; // o PostHog, depois de carregar
+  var falhou = false;
+  var fila = [];
+  var vistos = {};
+
+  function ler(onde, chave) {
+    try {
+      return window[onde].getItem(chave);
+    } catch (e) {
+      return null; // armazenamento bloqueado (modo privado, navegador embutido)
+    }
+  }
+
+  function naoMedir() {
+    return ler('localStorage', MARCA) === '1';
+  }
+
+  // --- o que sai do navegador -------------------------------------------
+
+  function semQuery(url) {
+    var u = new URL(url);
+    return u.protocol + '//' + u.host + u.pathname;
+  }
+
+  function soDominio(url) {
+    try {
+      var u = new URL(url);
+      return u.protocol + '//' + u.host;
+    } catch (e) {
+      return url; // '$direct': a pessoa não veio de outro site
+    }
+  }
+
+  /** Última porta: todo evento passa aqui, inclusive os automáticos. */
+  function limpar(evento) {
+    if (naoMedir()) return null;
+    var p = evento.properties;
+
+    // A biblioteca copia parâmetros da URL (fbclid, utm_…) para campos soltos.
+    new URLSearchParams(local.search).forEach(function (_, nome) {
+      if (nome.charAt(0) !== '$' && PROTEGIDOS.indexOf(nome) === -1) delete p[nome];
+    });
+
+    Object.keys(p).forEach(function (nome) {
+      if (typeof p[nome] === 'string' && p[nome].indexOf(local.origin) === 0) p[nome] = semQuery(p[nome]);
+    });
+    if (p.$referrer) p.$referrer = soDominio(p.$referrer);
+
+    // O mapa de calor separa por endereço: juntar os que só mudam no ?.
+    if (p.$heatmap_data) {
+      var junto = {};
+      Object.keys(p.$heatmap_data).forEach(function (url) {
+        var limpa = semQuery(url);
+        junto[limpa] = (junto[limpa] || []).concat(p.$heatmap_data[url]);
+      });
+      p.$heatmap_data = junto;
+    }
+
+    p.lang = document.documentElement.lang.indexOf('en') === 0 ? 'en' : 'pt';
+    p.channel = ler('sessionStorage', 'trak_canal') || 'none'; // gravado pelo canal.js
+    return evento;
+  }
+
+  function registrar(nome, props, opcoes) {
+    if (falhou) return;
+    if (biblioteca) biblioteca.capture(nome, props, opcoes);
+    else fila.push([nome, props, opcoes]);
+  }
+
+  // --- eventos com nome nosso -------------------------------------------
+
+  function chegou(secao) {
+    var nome = secao.getAttribute('data-secao');
+    if (vistos[nome]) return;
+    vistos[nome] = true;
+    registrar('site_section_reached', { section: nome });
+  }
+
+  function observarSecoes() {
+    var secoes = document.querySelectorAll('[data-secao]');
+    if (!secoes.length || !window.IntersectionObserver) return;
+
+    // Uma linha no meio da tela: a parte conta quando passa por ela.
+    var meio = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) chegou(e.target); });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    for (var i = 0; i < secoes.length; i++) meio.observe(secoes[i]);
+
+    // Em tela alta a última parte nunca chega ao meio. Sem isto, pareceria
+    // que todo mundo para na FAQ.
+    new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.intersectionRatio >= 0.99) chegou(e.target); });
+    }, { threshold: 0.99 }).observe(secoes[secoes.length - 1]);
+  }
+
+  document.addEventListener('click', function (e) {
+    var loja = e.target.closest('a[href*="apps.apple.com"]');
+    if (loja) {
+      // Na hora: a App Store abre por cima e o navegador pode parar de enviar.
+      registrar('site_store_tapped', {
+        position: loja.getAttribute('data-loja') || 'other',
+        ct: new URL(loja.href).searchParams.get('ct') || 'none',
+      }, { send_instantly: true, transport: 'sendBeacon' });
+    }
+
+    if (e.target.closest('[data-nao-medir]')) {
+      try {
+        window.localStorage.setItem(MARCA, '1');
+      } catch (erro) {
+        /* armazenamento bloqueado */
+      }
+    }
+  }, true);
+
+  // toggle e play não sobem na página: só a fase de captura os vê daqui.
+  document.addEventListener('toggle', function (e) {
+    var pergunta = e.target.getAttribute('data-pergunta');
+    if (pergunta && e.target.open) registrar('site_faq_opened', { question: pergunta });
+  }, true);
+
+  document.addEventListener('play', function () {
+    if (vistos.video) return;
+    vistos.video = true;
+    registrar('site_video_played', {});
+  }, true);
+
+  // --- carregar ---------------------------------------------------------
+
+  // A contagem da Vercel respeita a mesma escolha. Precisa vir antes do
+  // script dela, que lê esta fila ao abrir.
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', function (evento) { return naoMedir() ? null : evento; });
+
+  function carregar() {
+    if (naoMedir()) return;
+    var s = document.createElement('script');
+    s.src = BIBLIOTECA;
+    s.integrity = INTEGRITY;
+    s.crossOrigin = 'anonymous';
+    s.onerror = function () { falhou = true; fila = []; };
+    s.onload = function () {
+      window.posthog.init(CHAVE, {
+        api_host: 'https://us.i.posthog.com',
+        ui_host: 'https://us.posthog.com',
+        cookieless_mode: 'always',
+        defaults: '2026-08-30',
+        autocapture: true,
+        capture_pageview: true,
+        capture_pageleave: true,
+        enable_heatmaps: true,
+        capture_dead_clicks: false,
+        capture_performance: false,
+        capture_exceptions: false,
+        disable_session_recording: true,
+        disable_surveys: true,
+        disable_external_dependency_loading: true,
+        before_send: limpar,
+        loaded: function (posthog) {
+          biblioteca = posthog;
+          fila.forEach(function (item) { posthog.capture(item[0], item[1], item[2]); });
+          fila = [];
+        },
+      });
+    };
+    document.head.appendChild(s);
+  }
+
+  observarSecoes();
+  if (document.readyState === 'complete') carregar();
+  else window.addEventListener('load', carregar);
+})();
