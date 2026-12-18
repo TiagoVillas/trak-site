@@ -9,8 +9,9 @@ Store↔TestFlight).
 
 ## Stack
 
-- HTML + CSS **estáticos**, sem build, sem framework, sem JS próprio (a FAQ usa
-  `<details>`; única exceção: o script do Vercel Web Analytics, sem cookies).
+- HTML + CSS **estáticos**, sem build, sem framework (a FAQ usa `<details>`). O JS é só
+  de atribuição e medição: `js/canal.js` (canal no link da loja), `js/medir.js` (PostHog,
+  sem cookies) e o script do Vercel Web Analytics, também sem cookies.
 - Serif dos títulos: **Newsreader** self-hosted (`fonts/*.woff2`, `font-display:swap`).
 - Hospedagem: **Vercel via integração GitHub** — push em `main` dispara deploy de
   produção automaticamente (não há Vercel CLI/`.vercel` no repo).
@@ -33,7 +34,8 @@ favicon.svg        logo/mark do app (recriado em SVG); + favicon-32.png
 img/               screenshots (png + webp), modes/ (thumbs de estilos), promo.mp4 +
                    poster, og.png, logo-mark.svg, app-store-badge.svg
 fonts/             Newsreader woff2 (400, 400 italic, 600)
-scripts/           gen_lockscreen.py (gera as células do mockup do hero)
+scripts/           gen_lockscreen.py (gera as células do mockup do hero), prova_medir.mjs
+                   (prova da medição no navegador)
 sitemap.xml robots.txt llms.txt   SEO + descoberta por IA
 docs/superpowers/specs/            design doc da reformulação
 ```
@@ -63,7 +65,10 @@ python3 -m http.server 8765   # http://localhost:8765/index.html
 Atenção: as URLs limpas (`/configurar`) só funcionam no Vercel. Local, acesse os
 `.html` diretamente — no servidor estático simples elas dão 404 (esperado).
 
-Testes: `node js/canal.test.mjs && node js/i18n.test.mjs`
+Testes: `for t in canal i18n medir medir-paginas; do node js/$t.test.mjs || break; done`
+
+Medição no navegador, com a rede interceptada (ver `CLAUDE.md` §Medição):
+`PLAYWRIGHT_DE=../trak/marketing/maquina node scripts/prova_medir.mjs`
 
 ## Identidade / SEO
 

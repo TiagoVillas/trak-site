@@ -17,6 +17,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
+  <script defer src="/js/medir.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -36,7 +37,7 @@
     <h1>Política de Privacidade</h1>
     <p class="updated">Última atualização: 27 de novembro de 2026</p>
 
-    <p>O trak ("aplicativo", "nós") é um app de acompanhamento de hábitos desenvolvido por Tiago Villas. Esta política descreve quais dados coletamos, como os usamos e quais são os seus direitos. Ela vale também para quem comenta nos posts do trak no Instagram, mesmo sem usar o app (seção 12), e para quem avalia o trak na App Store (seção 13).</p>
+    <p>O trak ("aplicativo", "nós") é um app de acompanhamento de hábitos desenvolvido por Tiago Villas. Esta política descreve quais dados coletamos, como os usamos e quais são os seus direitos. Ela vale também para quem comenta nos posts do trak no Instagram, mesmo sem usar o app (seção 12), para quem avalia o trak na App Store (seção 13) e para quem visita o site trakapp.com.br (seção 14).</p>
 
     <h2>1. Dados que coletamos</h2>
     <p>Ao usar o trak, coletamos os seguintes dados, fornecidos por você ou gerados pelo seu uso:</p>
@@ -85,7 +86,8 @@
     <p>Compartilhamos dados apenas com os provedores necessários para operar o serviço:</p>
     <ul>
       <li><strong>Supabase</strong> — autenticação, banco de dados e armazenamento;</li>
-      <li><strong>PostHog</strong> — processamento dos dados de uso do app (analytics), como operador em nosso nome, em servidores nos Estados Unidos, com salvaguardas contratuais para a transferência internacional. Pode ser desativado em Ajustes → Privacidade;</li>
+      <li><strong>PostHog</strong> — processamento dos dados de uso do app e das visitas ao site (seção 14), como operador em nosso nome, em servidores nos Estados Unidos, com salvaguardas contratuais para a transferência internacional. No app, pode ser desativado em Ajustes → Privacidade; no site, pelo botão da seção 14;</li>
+      <li><strong>Vercel</strong> — hospedagem do site e contagem das visitas (seção 14), como operador;</li>
       <li><strong>Apple</strong> e <strong>Google</strong> — apenas quando você opta por entrar com essas contas, para validar sua identidade.</li>
       <li><strong>Strava</strong> — apenas se você conectar sua conta no modo Corrida (seção 10), para ler suas atividades com a sua autorização;</li>
       <li><strong>Apple (App Store)</strong> — processamento dos pagamentos da assinatura e notificações do status da compra, e de onde recebemos as avaliações do trak na App Store (seção 13);</li>
@@ -145,18 +147,24 @@
     <p><strong>Por quanto tempo:</strong> 30 dias depois do comentário, o @, o texto e o identificador são apagados. Fica só uma chave derivada (um hash, que não pode ser revertido), usada para não mandar a mensagem de novo, e os números somados de cada post (quantas pessoas comentaram, quantas mensagens saíram, quantos toques no botão).</p>
     <p><strong>O botão da mensagem:</strong> o link passa por respostas.trakapp.com.br, que conta o toque e leva você à App Store. A contagem não guarda o seu IP, o seu aparelho nem quem tocou: só o botão, a hora arredondada e o total.</p>
     <p><strong>Onde ficam:</strong> num servidor nosso na Hostinger, no Brasil. A cópia de segurança diária desse servidor é cifrada, fica no Backblaze, nos Estados Unidos, e se apaga sozinha em cerca de 37 dias. Por isso, depois dos 30 dias, esses dados ainda podem existir, cifrados, nessas cópias por até cerca de 37 dias.</p>
-    <p><strong>Seus direitos:</strong> você pode pedir para apagar seus dados antes dos 30 dias, ou exercer os outros direitos da seção 8, pelo contato da seção 15. Apagar o comentário no Instagram não apaga o que já recebemos: para isso, escreva para nós.</p>
+    <p><strong>Seus direitos:</strong> você pode pedir para apagar seus dados antes dos 30 dias, ou exercer os outros direitos da seção 8, pelo contato da seção 16. Apagar o comentário no Instagram não apaga o que já recebemos: para isso, escreva para nós.</p>
 
     <h2>13. Avaliações do trak na App Store</h2>
     <p>Se você deixa uma avaliação do trak na App Store, recebemos da Apple o texto, a nota, o país, a data e o nome público que você usa na avaliação. Usamos para ler o que os usuários dizem e responder em público, como desenvolvedor, pela App Store.</p>
     <p>Para ajudar a escrever a resposta, o texto da avaliação (sem o seu nome público) é enviado à Anthropic, que processa em nosso nome e não o usa para treinar modelos. Quem decide e envia a resposta é uma pessoa.</p>
     <p><strong>Por quanto tempo:</strong> guardamos a avaliação enquanto ela estiver pública na App Store. Se você a apagar, ou se a Apple a retirar, ela sai do nosso servidor em até um dia.</p>
-    <p>Os dados ficam no nosso servidor na Hostinger, no Brasil, com as mesmas cópias de segurança cifradas da seção 12, que se apagam sozinhas em cerca de 37 dias. Você pode pedir para apagar seus dados antes disso, ou exercer os outros direitos da seção 8, pelo contato da seção 15.</p>
+    <p>Os dados ficam no nosso servidor na Hostinger, no Brasil, com as mesmas cópias de segurança cifradas da seção 12, que se apagam sozinhas em cerca de 37 dias. Você pode pedir para apagar seus dados antes disso, ou exercer os outros direitos da seção 8, pelo contato da seção 16.</p>
 
-    <h2>14. Alterações nesta política</h2>
+    <h2>14. Visitas ao site</h2>
+    <p>Quando você visita trakapp.com.br, registramos as páginas vistas, os cliques, até onde a página foi rolada, o idioma, o fuso horário, o tipo de aparelho e de navegador e o site ou a rede de onde você veio. Não usamos cookies.</p>
+    <p>Para contar quantas pessoas diferentes passaram no dia, o PostHog calcula no servidor um código a partir do endereço IP e do navegador; a chave desse cálculo muda todo dia e é apagada. Não reconhecemos você em outro dia nem ligamos a visita à sua conta do trak. Esses registros ficam no PostHog por até 1 ano. A Vercel, que hospeda o site, também conta as visitas e registra a cidade aproximada.</p>
+    <p>Usamos esses dados só para melhorar o site, nunca para publicidade. Se preferir não ser medido, toque em “Não medir este aparelho”, logo abaixo. A escolha vale para este navegador; se ele apagar os dados do site, toque de novo.</p>
+    <p class="medir"><button type="button" class="btn-medir" data-nao-medir hidden>Não medir este aparelho</button> <span role="status" data-medir-estado></span></p>
+
+    <h2>15. Alterações nesta política</h2>
     <p>Podemos atualizar esta política periodicamente. A data no topo indica a última revisão. Mudanças relevantes serão comunicadas dentro do aplicativo.</p>
 
-    <h2>15. Contato</h2>
+    <h2>16. Contato</h2>
     <p>Controlador dos dados e contato para assuntos de privacidade:<br>
     <strong>Tiago Villas</strong> — <a href="mailto:contato@trakapp.com.br">contato@trakapp.com.br</a></p>
   </main>

@@ -48,12 +48,33 @@ linka **direto para a App Store com `ct=pinterest`**: o link é o destino do `/p
 voltam para o site. Os slugs de `vercel.json` seguem valendo para link de bio nas
 outras redes.
 
+## Medição — não quebrar
+
+`js/medir.js` manda para o PostHog (mesmo projeto do app, sem cookies) até que parte da
+página as pessoas chegam e o que tocam. Desenho, catálogo de eventos e porquês:
+`../trak/docs/superpowers/specs/2026-12-18-medicao-do-site-design.md`.
+
+- 🔴 **Nunca em `/strava/callback` nem em `/google/callback`:** elas recebem código de
+  login na URL. `js/medir-paginas.test.mjs` quebra se o script aparecer lá.
+- **Ordem no `<head>`:** `canal.js` (onde existe) → `medir.js` → script da Vercel. O
+  `medir.js` lê o canal que o primeiro grava e registra a escolha "não medir" antes de o
+  da Vercel abrir.
+- **Não gravar nada no aparelho para medir.** A única escrita é a escolha da pessoa
+  (`trak_nao_medir`). Mudou isso, muda a política de privacidade e volta a precisar de aviso.
+- **Evento novo** entra primeiro no catálogo do desenho. **Marcas:** `data-secao` (parte da
+  página), `data-loja` (todo link da App Store), `data-pergunta` (FAQ), com os mesmos valores
+  em pt e en.
+- **Subir a versão da biblioteca** exige o `integrity` novo e a prova, que roda a biblioteca
+  de verdade sem mandar nada para fora:
+  `PLAYWRIGHT_DE=../trak/marketing/maquina node scripts/prova_medir.mjs`
+
 ## Página nova: a lista completa
 
 Esquecer um destes deixa a página órfã. Ver `acessibilidade.html` como modelo recente.
 
 1. `<title>`, meta description, **canonical no apex** (`https://trakapp.com.br/<rota>`)
-2. Favicon, `style.css`, script do Vercel Analytics no `<head>`
+2. Favicon, `style.css`, `medir.js` e script do Vercel Analytics no `<head>`, nessa ordem; a
+   página entra sozinha no `js/medir-paginas.test.mjs`, que conta 14 (ajustar o número)
 3. `<header class="nav">` e `<footer class="site">` iguais aos das outras páginas
 4. **Link no rodapé de TODAS as páginas** — o bloco `class="links"` é copiado, não incluído
 5. Entrada em `sitemap.xml`

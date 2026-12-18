@@ -74,8 +74,9 @@
     ]
   }
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/canal.js"></script>
+  <script defer src="/js/medir.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -93,13 +94,13 @@
 
   <main>
   <!-- HERO -->
-  <section class="hero"><div class="container hero-inner">
+  <section class="hero" data-secao="hero"><div class="container hero-inner">
     <div>
       <p class="overline">trak</p>
       <h1>What you <span class="serif-em">see</span>,<br>you do.</h1>
       <p class="sub">Your iPhone Lock Screen becomes a calendar of your habits: one cell fills in for every day you follow through, every morning.</p>
       <div class="cta-row" id="download">
-        <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP-en&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="/img/app-store-badge-en.svg" width="144" height="48" alt="Download on the App Store"></a>
+        <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP-en&mt=8" target="_blank" rel="noopener" data-loja="hero" aria-label="Download on the App Store"><img src="/img/app-store-badge-en.svg" width="144" height="48" alt="Download on the App Store"></a>
         <span class="cta-note">iPhone · iOS 26+ · free</span>
       </div>
     </div>
@@ -130,7 +131,7 @@
   </div></section>
 
   <!-- HOW IT WORKS -->
-  <section class="section" id="how"><div class="container idea">
+  <section class="section" data-secao="how" id="how"><div class="container idea">
     <div class="phone">
       <picture>
         <source srcset="/img/home-en.webp" type="image/webp">
@@ -149,7 +150,7 @@
   </div></section>
 
   <!-- VIDEO -->
-  <section class="section demo" id="demo"><div class="container demo-inner">
+  <section class="section demo" data-secao="demo" id="demo"><div class="container demo-inner">
     <p class="overline">see it in action</p>
     <h2>Every day leaves a <span class="serif-em">mark</span>.</h2>
     <p class="lead">Thirty seconds of the habit wallpaper in motion — from the first check to a whole year taking shape.</p>
@@ -161,7 +162,7 @@
   </div></section>
 
   <!-- STYLES -->
-  <section class="section styles-wrap" id="styles"><div class="container">
+  <section class="section styles-wrap" data-secao="styles" id="styles"><div class="container">
     <p class="overline">styles and palettes</p>
     <h2>Your progress becomes art.</h2>
     <p class="lead">Not a dull chart: choose how your consistency shows up on screen — a collection of styles that keeps growing.</p>
@@ -224,7 +225,7 @@
   </div></div>
 
   <!-- WHO MADE IT -->
-  <section class="section maker"><div class="container maker-inner">
+  <section class="section maker" data-secao="maker"><div class="container maker-inner">
     <p class="overline">who made it</p>
     <h2>Made by one person. Really.</h2>
     <p>Hi, I'm Tiago. I built trak on my own, here in Brazil, because I wanted a habit tracker I couldn't ignore — and none of them put my progress where I actually look: the Lock Screen. Every detail, from the app to the shortcut, went through my hands.</p>
@@ -233,28 +234,28 @@
   </div></section>
 
   <!-- FAQ -->
-  <section class="section"><div class="container faq">
+  <section class="section" data-secao="faq"><div class="container faq">
     <p class="overline">questions</p>
     <h2>Before you start</h2>
     <p class="lead">The most common questions about trak.</p>
 
-    <details class="qa"><summary>What do you get for free in trak?</summary>
+    <details class="qa" data-pergunta="free"><summary>What do you get for free in trak?</summary>
       <p>The free plan tracks up to <strong>2 habits</strong> and includes <strong>2 wallpaper styles</strong> (Year calendar and Month by month), with no time limit. <strong>trak Pro</strong> unlocks unlimited habits, every style and the custom palette.</p></details>
-    <details class="qa"><summary>How much does trak Pro cost?</summary>
+    <details class="qa" data-pergunta="price"><summary>How much does trak Pro cost?</summary>
       <p>trak Pro comes as a <strong>monthly or an annual plan</strong>, with a <strong>14-day free trial</strong> on the annual plan (7 days on the monthly one). Purchases are handled by Apple's App Store, and you can cancel any time in your account settings.</p></details>
-    <details class="qa"><summary>Does trak work on Android?</summary>
+    <details class="qa" data-pergunta="android"><summary>Does trak work on Android?</summary>
       <p>For now trak is iPhone only, running iOS 26 or later.</p></details>
-    <details class="qa"><summary>How does the calendar show up on the Lock Screen?</summary>
+    <details class="qa" data-pergunta="lock_screen"><summary>How does the calendar show up on the Lock Screen?</summary>
       <p>A shortcut in Apple's Shortcuts app updates your wallpaper automatically every night. There is a <a href="/en/set-up">full step-by-step guide here</a>.</p></details>
-    <details class="qa"><summary>Where is my data stored?</summary>
+    <details class="qa" data-pergunta="data"><summary>Where is my data stored?</summary>
       <p>Your habits and preferences sync privately to your account. trak does not sell your data and does not use it for advertising — see the <a href="/en/privacy">privacy policy</a>.</p></details>
   </div></section>
 
   <!-- FINAL CTA -->
-  <section class="final" id="start"><div class="inner">
+  <section class="final" data-secao="start" id="start"><div class="inner">
     <h2>Start your year today.</h2>
     <p>Download trak and let every day leave its mark on your calendar.</p>
-    <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP-en&mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="/img/app-store-badge-en.svg" width="144" height="48" alt="Download on the App Store"></a>
+    <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP-en&mt=8" target="_blank" rel="noopener" data-loja="final" aria-label="Download on the App Store"><img src="/img/app-store-badge-en.svg" width="144" height="48" alt="Download on the App Store"></a>
   </div></section>
   </main>
 
