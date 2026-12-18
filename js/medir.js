@@ -88,7 +88,7 @@
       p.$heatmap_data = junto;
     }
 
-    p.lang = document.documentElement.lang.indexOf('en') === 0 ? 'en' : 'pt';
+    p.lang = ehIngles() ? 'en' : 'pt';
     p.channel = ler('sessionStorage', 'trak_canal') || 'none'; // gravado pelo canal.js
     return evento;
   }
@@ -97,6 +97,43 @@
     if (falhou) return;
     if (biblioteca) biblioteca.capture(nome, props, opcoes);
     else fila.push([nome, props, opcoes]);
+  }
+
+  // --- o botão da política de privacidade --------------------------------
+
+  function ehIngles() {
+    return document.documentElement.lang.indexOf('en') === 0;
+  }
+
+  var TEXTOS = ehIngles() ? {
+    parar: 'Don’t measure this device',
+    voltar: 'Measure this device again',
+    fora: 'This device is not being measured.',
+    erro: 'Couldn’t save your choice in this browser.',
+  } : {
+    parar: 'Não medir este aparelho',
+    voltar: 'Voltar a medir este aparelho',
+    fora: 'Este aparelho está fora da conta.',
+    erro: 'Não deu para guardar a escolha neste navegador.',
+  };
+
+  function mostrarEscolha(erro) {
+    var botao = document.querySelector('[data-nao-medir]');
+    var estado = document.querySelector('[data-medir-estado]');
+    if (!botao || !estado) return;
+    botao.hidden = false;
+    botao.textContent = naoMedir() ? TEXTOS.voltar : TEXTOS.parar;
+    estado.textContent = erro ? TEXTOS.erro : naoMedir() ? TEXTOS.fora : '';
+  }
+
+  function trocarEscolha() {
+    try {
+      if (naoMedir()) window.localStorage.removeItem(MARCA);
+      else window.localStorage.setItem(MARCA, '1');
+      mostrarEscolha(false);
+    } catch (e) {
+      mostrarEscolha(true);
+    }
   }
 
   // --- eventos com nome nosso -------------------------------------------
@@ -135,13 +172,7 @@
       }, { send_instantly: true, transport: 'sendBeacon' });
     }
 
-    if (e.target.closest('[data-nao-medir]')) {
-      try {
-        window.localStorage.setItem(MARCA, '1');
-      } catch (erro) {
-        /* armazenamento bloqueado */
-      }
-    }
+    if (e.target.closest('[data-nao-medir]')) trocarEscolha();
   }, true);
 
   // toggle e play não sobem na página: só a fase de captura os vê daqui.
@@ -161,7 +192,11 @@
   // A contagem da Vercel respeita a mesma escolha. Precisa vir antes do
   // script dela, que lê esta fila ao abrir.
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  window.va('beforeSend', function (evento) { return naoMedir() ? null : evento; });
+  window.va('beforeSend', function (evento) {
+    if (naoMedir()) return null;
+    evento.url = semQuery(evento.url);
+    return evento;
+  });
 
   function carregar() {
     if (naoMedir()) return;
@@ -197,6 +232,7 @@
     document.head.appendChild(s);
   }
 
+  mostrarEscolha(false);
   observarSecoes();
   if (document.readyState === 'complete') carregar();
   else window.addEventListener('load', carregar);

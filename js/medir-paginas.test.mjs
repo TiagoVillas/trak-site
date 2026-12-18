@@ -57,5 +57,22 @@ check('en/press.html: link da loja', marcas(press, 'data-loja'), 'press')
 check('imprensa.html: frase de privacidade', imprensa.includes('sem rastreamento para publicidade') && !imprensa.includes('SDK de rastreamento'))
 check('en/press.html: frase de privacidade', press.includes('no ad tracking') && !press.includes('tracking SDKs'))
 
+// --- política: visitas ao site e o botão "Não medir"
+const secao6 = (html) => html.slice(html.indexOf('<h2>6.'), html.indexOf('<h2>7.'))
+for (const [f, titulo, abertura] of [
+  ['privacidade.html', '14. Visitas ao site', 'quem visita o site trakapp.com.br (seção 14)'],
+  ['en/privacy.html', '14. Website visits', 'people who visit trakapp.com.br (section 14)'],
+]) {
+  const html = read(f)
+  check(`${f}: seção nova`, html.includes(`<h2>${titulo}</h2>`))
+  check(`${f}: abertura cobre quem visita o site`, html.includes(abertura))
+  check(`${f}: contato virou 16`, /<h2>16\. (Contato|Contact)<\/h2>/.test(html))
+  check(`${f}: ninguém aponta para a seção velha`, /(seção|section) 15/.test(html), false)
+  check(`${f}: botão escondido sem JS`, /<button type="button"[^>]*data-nao-medir[^>]*hidden/.test(html))
+  check(`${f}: estado anunciado`, /role="status"[^>]*data-medir-estado/.test(html))
+  check(`${f}: Vercel entre os terceiros`, secao6(html).includes('<strong>Vercel</strong>'))
+  check(`${f}: PostHog cobre o site`, /PostHog<\/strong>[^<]*(site|website)/.test(secao6(html)))
+}
+
 console.log(fails === 0 ? '\nTODOS PASSARAM' : `\n${fails} FALHA(S)`)
 process.exit(fails === 0 ? 0 : 1)

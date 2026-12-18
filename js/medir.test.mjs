@@ -187,15 +187,43 @@ check('idioma en', pronta({ url: 'https://trakapp.com.br/en', lang: 'en' }).limp
 // --- não medir
 {
   const p = pronta({ url: 'https://trakapp.com.br/privacidade' })
-  check('Vercel conta', p.va({ url: 'x' }) !== null, true)
+  check('Vercel conta', p.va({ type: 'pageview', url: IG }) !== null, true)
   p.tocarNaoMedir()
   check('para na hora', p.limpar({ event: 'x', properties: {} }), null)
-  check('Vercel também', p.va({ url: 'x' }), null)
+  check('Vercel também', p.va({ type: 'pageview', url: IG }), null)
   check('guarda só a escolha', JSON.stringify(p.local), '{"trak_nao_medir":"1"}')
 }
 {
   const p = abrir({ url: IG, local: { trak_nao_medir: '1' } }); p.pronto()
   check('marcado não carrega', p.script, null)
+}
+
+check('Vercel não recebe a query', pronta({ url: IG }).va({ type: 'pageview', url: IG }).url, 'https://trakapp.com.br/')
+
+// --- o botão da política
+{
+  const p = pronta({ url: 'https://trakapp.com.br/privacidade' })
+  check('botão aparece', p.botao.hidden, false)
+  check('botão: medindo', [p.botao.textContent, p.estado.textContent].join('|'), 'Não medir este aparelho|')
+  p.tocarNaoMedir()
+  check('botão: fora da conta', [p.botao.textContent, p.estado.textContent].join('|'),
+    'Voltar a medir este aparelho|Este aparelho está fora da conta.')
+  p.tocarNaoMedir()
+  check('volta a medir', p.limpar({ event: 'x', properties: {} }) !== null, true)
+  check('botão: de volta', [p.botao.textContent, p.estado.textContent].join('|'), 'Não medir este aparelho|')
+  check('não sobra marca', JSON.stringify(p.local), '{}')
+}
+{
+  const p = abrir({ url: 'https://trakapp.com.br/en/privacy', lang: 'en', local: { trak_nao_medir: '1' } })
+  check('botão en: fora da conta', [p.botao.textContent, p.estado.textContent].join('|'),
+    'Measure this device again|This device is not being measured.')
+  p.tocarNaoMedir()
+  check('botão en: medindo', p.botao.textContent, 'Don’t measure this device')
+}
+{
+  const p = abrir({ url: 'https://trakapp.com.br/privacidade', semStorage: true }); p.tocarNaoMedir()
+  check('escolha não guardada', [p.botao.textContent, p.estado.textContent].join('|'),
+    'Não medir este aparelho|Não deu para guardar a escolha neste navegador.')
 }
 
 console.log(fails === 0 ? '\nTODOS PASSARAM' : `\n${fails} FALHA(S)`)
