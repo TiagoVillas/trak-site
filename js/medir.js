@@ -30,6 +30,7 @@
   var ehSite = local.hostname === 'trakapp.com.br' || /\.vercel\.app$/.test(local.hostname);
   if (!ehSite || /^\/(strava|google)\/callback/.test(local.pathname)) return;
 
+  var abertura = new Date();
   var biblioteca = null; // o PostHog, depois de carregar
   var falhou = false;
   var fila = [];
@@ -95,8 +96,14 @@
 
   function registrar(nome, props, opcoes) {
     if (falhou) return;
-    if (biblioteca) biblioteca.capture(nome, props, opcoes);
-    else fila.push([nome, props, opcoes]);
+    if (biblioteca) {
+      biblioteca.capture(nome, props, opcoes);
+      return;
+    }
+    // Ainda carregando: guardar com a hora em que aconteceu.
+    opcoes = opcoes || {};
+    opcoes.timestamp = new Date();
+    fila.push([nome, props, opcoes]);
   }
 
   // --- o botão da política de privacidade --------------------------------
@@ -212,7 +219,7 @@
         cookieless_mode: 'always',
         defaults: '2026-08-30',
         autocapture: true,
-        capture_pageview: true,
+        capture_pageview: false, // mandada por nós, no loaded
         capture_pageleave: true,
         enable_heatmaps: true,
         capture_dead_clicks: false,
@@ -224,6 +231,9 @@
         before_send: limpar,
         loaded: function (posthog) {
           biblioteca = posthog;
+          // A visita primeiro e com a hora da abertura. Quem rolou antes de a
+          // biblioteca chegar ficaria fora do funil se ela viesse depois.
+          posthog.capture('$pageview', {}, { timestamp: abertura });
           fila.forEach(function (item) { posthog.capture(item[0], item[1], item[2]); });
           fila = [];
         },

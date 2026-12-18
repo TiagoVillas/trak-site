@@ -143,6 +143,7 @@ check('idioma en', pronta({ url: 'https://trakapp.com.br/en', lang: 'en' }).limp
 // --- eventos
 {
   const p = pronta({ url: IG })
+  p.capturas.length = 0 // tira a visita, conferida mais abaixo
   p.cruzarMeio('how'); p.cruzarMeio('how')
   check('seção 1 vez', p.capturas.filter((c) => c.props.section === 'how').length, 1)
   check('nome do evento', p.capturas[0].evento, 'site_section_reached')
@@ -172,15 +173,24 @@ check('idioma en', pronta({ url: 'https://trakapp.com.br/en', lang: 'en' }).limp
 
 // --- o que pode dar errado
 {
-  const p = abrir({ url: IG }); p.clicarLoja('hero', LOJA); p.pronto(); p.carregar()
-  check('toque antes da biblioteca', p.capturas[0]?.props.position, 'hero')
+  // Quem rola ou toca antes de a biblioteca chegar: a visita vem primeiro e
+  // cada evento leva a hora em que aconteceu. Fora de ordem, o funil o perde.
+  const p = abrir({ url: IG }); p.cruzarMeio('how')
+  const ate = Date.now() + 5; while (Date.now() < ate); // um intervalo que dê para medir
+  p.clicarLoja('hero', LOJA); p.pronto(); p.carregar()
+  check('a fila sai depois da visita', p.capturas.map((c) => c.evento).join(), '$pageview,site_section_reached,site_store_tapped')
+  check('toque antes da biblioteca', p.capturas.at(-1).props.position, 'hero')
+  check('toque guardado ainda sai na hora', p.capturas.at(-1).opcoes.send_instantly, true)
+  const h = p.capturas.map((c) => c.opcoes.timestamp?.getTime())
+  check('cada um com a sua hora', h[0] <= h[1] && h[2] - h[1] >= 5, true)
+  check('a biblioteca não conta a visita de novo', p.config.capture_pageview, false)
 }
 {
   const p = pronta({ url: IG, semStorage: true })
   check('storage bloqueado', p.limpar({ event: 'x', properties: {} }).properties.channel, 'none')
 }
 {
-  const p = abrir({ url: IG }); p.pronto(); p.falhar(); p.clicarLoja('hero', LOJA)
+  const p = abrir({ url: IG }); p.cruzarMeio('how'); p.pronto(); p.falhar(); p.clicarLoja('hero', LOJA)
   check('PostHog fora do ar', p.capturas.length, 0)
 }
 
