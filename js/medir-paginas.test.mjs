@@ -68,6 +68,8 @@ for (const [f, titulo, abertura] of [
   check(`${f}: abertura cobre quem visita o site`, html.includes(abertura))
   check(`${f}: contato virou 16`, /<h2>16\. (Contato|Contact)<\/h2>/.test(html))
   check(`${f}: ninguém aponta para a seção velha`, /(seção|section) 15/.test(html), false)
+  check(`${f}: diz que a escolha vale para o navegador`, /vale para este navegador|applies to this browser/.test(html))
+  check(`${f}: diz por quanto tempo guarda`, /por até 1 ano|for up to 1 year/.test(html))
   check(`${f}: botão escondido sem JS`, /<button type="button"[^>]*data-nao-medir[^>]*hidden/.test(html))
   check(`${f}: estado anunciado`, /role="status"[^>]*data-medir-estado/.test(html))
   check(`${f}: Vercel entre os terceiros`, secao6(html).includes('<strong>Vercel</strong>'))

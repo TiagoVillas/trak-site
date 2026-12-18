@@ -71,6 +71,7 @@ function abrir({ url, lang = 'pt-BR', session = {}, local = {}, semStorage = fal
     limpar: (ev) => p.config.before_send(ev),
     va: (ev) => [...window.vaq].find((a) => a[0] === 'beforeSend')[1](ev),
     clicarLoja: (posicao, href) => disparar('document', 'click', { target: elemento({ 'data-loja': posicao }, { href }) }),
+    avisarJanela: (tipo) => disparar('window', tipo),
     tocarNaoMedir: () => disparar('document', 'click', { target: botao }),
     abrirPergunta: (chave, open = true) => disparar('document', 'toggle', { target: elemento({ 'data-pergunta': chave }, { open }) }),
     tocarVideo: () => disparar('document', 'play', { target: elemento() }),
@@ -116,6 +117,7 @@ for (const url of ['https://trakapp.com.br/strava/callback?code=X', 'https://tra
   check('sem cookies', p.config.cookieless_mode, 'always')
   check('sem gravação', p.config.disable_session_recording, true)
   check('sem scripts extras', p.config.disable_external_dependency_loading, true)
+  check('sem o pedido /flags, que não passa pela limpeza', p.config.advanced_disable_feature_flags, true)
   check('envio direto', p.config.api_host, 'https://us.i.posthog.com')
 }
 
@@ -123,14 +125,17 @@ for (const url of ['https://trakapp.com.br/strava/callback?code=X', 'https://tra
 {
   const p = pronta({ url: IG, session: { trak_canal: 'instagram' } })
   const ev = p.limpar({ event: '$pageview', properties: { $current_url: IG, $referrer: 'https://www.instagram.com/p/abc?x=1',
-    fbclid: 'SEGREDO', utm_source: 'SEGREDO', c: 'ig' } })
+    fbclid: 'SEGREDO', utm_source: 'SEGREDO', c: 'ig', ph_keyword: 'SEGREDO' } })
   check('nada da query sai', JSON.stringify(ev).includes('SEGREDO'), false)
   check('url limpa', ev.properties.$current_url, 'https://trakapp.com.br/')
   check('origem só domínio', ev.properties.$referrer, 'https://www.instagram.com')
   check('canal', ev.properties.channel, 'instagram')
   check('idioma', ev.properties.lang, 'pt')
-  const h = p.limpar({ event: '$$heatmap', properties: { $heatmap_data: { [IG]: [1], 'https://trakapp.com.br/': [2] } } })
-  check('mapa de calor junta os links', JSON.stringify(h.properties.$heatmap_data), '{"https://trakapp.com.br/":[1,2]}')
+  const h = p.limpar({ event: '$$heatmap', properties: { $heatmap_data: {
+    [IG]: [{ type: 'click', x: 1 }, { type: 'mousemove', x: 9 }], 'https://trakapp.com.br/': [{ type: 'click', x: 2 }] } } })
+  check('mapa de calor junta os links e deixa só os toques', JSON.stringify(h.properties.$heatmap_data),
+    '{"https://trakapp.com.br/":[{"type":"click","x":1},{"type":"click","x":2}]}')
+  check('mapa só com movimento do mouse não sai', p.limpar({ event: '$$heatmap', properties: { $heatmap_data: { [IG]: [{ type: 'mousemove', x: 9 }] } } }), null)
   check('$direct fica', p.limpar({ event: 'x', properties: { $referrer: '$direct' } }).properties.$referrer, '$direct')
 }
 check('idioma en', pronta({ url: 'https://trakapp.com.br/en', lang: 'en' }).limpar({ event: 'x', properties: {} }).properties.lang, 'en')
@@ -231,9 +236,23 @@ check('Vercel não recebe a query', pronta({ url: IG }).va({ type: 'pageview', u
   check('botão en: medindo', p.botao.textContent, 'Don’t measure this device')
 }
 {
-  const p = abrir({ url: 'https://trakapp.com.br/privacidade', semStorage: true }); p.tocarNaoMedir()
-  check('escolha não guardada', [p.botao.textContent, p.estado.textContent].join('|'),
-    'Não medir este aparelho|Não deu para guardar a escolha neste navegador.')
+  const p = pronta({ url: 'https://trakapp.com.br/privacidade', semStorage: true }); p.tocarNaoMedir()
+  check('escolha não guardada: para ao menos nesta página', p.limpar({ event: 'x', properties: {} }), null)
+  check('escolha não guardada: avisa', [p.botao.textContent, p.estado.textContent].join('|'),
+    'Voltar a medir este aparelho|Esta página parou de ser medida, mas este navegador não deixou guardar a escolha.')
+  p.tocarNaoMedir()
+  check('escolha não guardada: volta', p.limpar({ event: 'x', properties: {} }) !== null, true)
+}
+{
+  // Duas abas, ou a página que volta da memória do Safari com o botão velho.
+  const p = pronta({ url: 'https://trakapp.com.br/privacidade' })
+  p.local.trak_nao_medir = '1' // recusou em outra aba; esta ainda mostra "Não medir"
+  p.tocarNaoMedir()
+  check('o botão faz o que está escrito nele', p.local.trak_nao_medir, '1')
+  delete p.local.trak_nao_medir; p.avisarJanela('storage')
+  check('outra aba mudou: o botão acompanha', p.botao.textContent, 'Não medir este aparelho')
+  p.local.trak_nao_medir = '1'; p.avisarJanela('pageshow')
+  check('voltou da memória: o botão acompanha', p.botao.textContent, 'Voltar a medir este aparelho')
 }
 
 console.log(fails === 0 ? '\nTODOS PASSARAM' : `\n${fails} FALHA(S)`)

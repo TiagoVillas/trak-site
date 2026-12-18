@@ -43,7 +43,7 @@ const check = (nome, real, esperado = true) => {
 const navegador = await chromium.launch({ args: [`--user-agent=${IPHONE}`] })
 
 /** Página nova com a rede toda atendida aqui; `pedidos` guarda o que ela tentou mandar. */
-async function abrir({ largura = 390, altura = 844, posthogBloqueado = false, espiar = false } = {}) {
+async function abrir({ largura = 390, altura = 844, posthogBloqueado = false, espiar = false, semConfig = false, relogio = false } = {}) {
   const contexto = await navegador.newContext({ viewport: { width: largura, height: altura }, userAgent: IPHONE })
   // PostHog e Vercel ignoram navegador de teste. Só aqui: fingir que não é.
   await contexto.addInitScript(() => {
@@ -58,8 +58,12 @@ async function abrir({ largura = 390, altura = 844, posthogBloqueado = false, es
       if (u.href === urlBiblioteca) return rota.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: biblioteca })
       let corpo = pedido.postDataBuffer()
       try { corpo = corpo && zlib.gunzipSync(corpo) } catch { /* não vinha comprimido */ }
-      pedidos.push({ para: 'posthog', metodo: pedido.method(), url: u.href, corpo: String(corpo ?? ''), quando: Date.now() })
-      const config = { autocapture_opt_out: false, heatmaps: true, supportedCompression: ['gzip-js'], hasFeatureFlags: false, surveys: false, sessionRecording: false }
+      // Sem a configuração remota, a biblioteca manda data=<base64>.
+      corpo = String(corpo ?? '')
+      if (corpo.startsWith('data=')) corpo = Buffer.from(decodeURIComponent(corpo.slice(5)), 'base64').toString()
+      pedidos.push({ para: 'posthog', metodo: pedido.method(), url: u.href, corpo, quando: Date.now() })
+      const config = { autocapture_opt_out: false, heatmaps: true, supportedCompression: ['gzip-js'], hasFeatureFlags: true, surveys: false, sessionRecording: false }
+      if (u.pathname.includes('/config') && semConfig) return rota.fulfill({ status: 503, headers: { 'access-control-allow-origin': '*' }, body: '' })
       return rota.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(u.pathname.includes('/config') ? config : { status: 1 }) })
     }
     if (u.origin !== SITE) return rota.abort()
@@ -79,6 +83,7 @@ async function abrir({ largura = 390, altura = 844, posthogBloqueado = false, es
     return rota.fulfill({ contentType: TIPOS[path.extname(arquivo)], body: corpo })
   })
   const pagina = await contexto.newPage()
+  if (relogio) await pagina.clock.install() // para passar minutos sem esperar
   const erros = []
   pagina.on('pageerror', (e) => erros.push(e.message))
   return { pagina, pedidos, erros, posthog: () => pedidos.filter((p) => p.para === 'posthog'), fechar: () => contexto.close() }
@@ -145,6 +150,42 @@ async function saltoPeloMenu() {
   await p.fechar()
 }
 
+const semFlags = (p) => !p.posthog().some((x) => x.url.includes('/flags'))
+
+async function semConfiguracao() {
+  const p = await abrir({ semConfig: true })
+  await p.pagina.goto(`${SITE}/?c=ig&fbclid=SEGREDO`, { referer: 'https://www.instagram.com/p/SEGREDO' })
+  check('configuração fora do ar: $pageview sai', await esperar(() => tudo(p).includes('"$pageview"')))
+  check('configuração fora do ar: nada vaza', !p.posthog().some((x) => (x.url + x.corpo).includes('SEGREDO')))
+  check('configuração fora do ar: sem /flags', semFlags(p))
+  await p.fechar()
+}
+
+async function abaEsquecida() {
+  const p = await abrir({ relogio: true })
+  await p.pagina.goto(`${SITE}/privacidade?fbclid=SEGREDO`, { referer: 'https://www.instagram.com/p/SEGREDO' })
+  await esperar(async () => { await p.pagina.clock.runFor(1000); return tudo(p).includes('"$pageview"') })
+  await p.pagina.click('[data-nao-medir]')
+  await p.pagina.clock.runFor(10000) // sai o lote de antes da recusa
+  const antes = p.pedidos.length
+  for (let i = 0; i < 12; i++) await p.pagina.clock.runFor(60000)
+  check('aba aberta 12 min depois de recusar: nenhum pedido novo', p.pedidos.length - antes, 0)
+  check('aba aberta: nada vaza', !p.posthog().some((x) => (x.url + x.corpo).includes('SEGREDO')))
+  await p.fechar()
+}
+
+async function abaMedida() {
+  const p = await abrir({ relogio: true })
+  await p.pagina.goto(`${SITE}/?fbclid=SEGREDO`)
+  for (let i = 0; i < 12; i++) await p.pagina.clock.runFor(60000)
+  check('aba aberta 12 min medindo: sem /flags e nada vaza', semFlags(p) && !p.posthog().some((x) => (x.url + x.corpo).includes('SEGREDO')))
+  await p.pagina.mouse.move(100, 300); await p.pagina.clock.runFor(1500)
+  await p.pagina.mouse.click(100, 320)
+  const chegou = await esperar(async () => { await p.pagina.clock.runFor(1000); return tudo(p).includes('$$heatmap') })
+  check('mapa de calor leva o toque, sem o movimento do mouse', chegou && !tudo(p).includes('mousemove'))
+  await p.fechar()
+}
+
 async function naoMedir() {
   const p = await abrir()
   await p.pagina.goto(`${SITE}/privacidade`)
@@ -182,7 +223,7 @@ async function foraDoAr() {
 const telas = [[390, 664], [390, 844], [820, 1180], [1440, 900], [2560, 1440]]
 try {
   // O toque na loja tem limite de tempo: só depois dele entram as rolagens, que pesam.
-  const inicio = Promise.all([visita(), saida(), saltoPeloMenu(), naoMedir(), foraDoAr(), callback('/strava/callback'), callback('/google/callback')])
+  const inicio = Promise.all([visita(), saida(), saltoPeloMenu(), naoMedir(), foraDoAr(), semConfiguracao(), abaEsquecida(), abaMedida(), callback('/strava/callback'), callback('/google/callback')])
   await new Promise((r) => setTimeout(r, 4000))
   await Promise.all([inicio, ...telas.flatMap(([l, a]) => ['/', '/en'].map((r) => rolagem(l, a, r)))])
 } finally {

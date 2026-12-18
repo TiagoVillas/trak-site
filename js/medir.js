@@ -44,8 +44,10 @@
     }
   }
 
+  var recusouSemGuardar = false; // o navegador não deixou guardar: vale só nesta página
+
   function naoMedir() {
-    return ler('localStorage', MARCA) === '1';
+    return recusouSemGuardar || ler('localStorage', MARCA) === '1';
   }
 
   // --- o que sai do navegador -------------------------------------------
@@ -78,14 +80,17 @@
       if (typeof p[nome] === 'string' && p[nome].indexOf(local.origin) === 0) p[nome] = semQuery(p[nome]);
     });
     if (p.$referrer) p.$referrer = soDominio(p.$referrer);
+    delete p.ph_keyword; // o que a pessoa buscou, quando o buscador conta
 
-    // O mapa de calor separa por endereço: juntar os que só mudam no ?.
+    // O mapa de calor separa por endereço: juntar os que só mudam no ?. E fica
+    // só o toque: o caminho do mouse não está na política de privacidade.
     if (p.$heatmap_data) {
       var junto = {};
       Object.keys(p.$heatmap_data).forEach(function (url) {
-        var limpa = semQuery(url);
-        junto[limpa] = (junto[limpa] || []).concat(p.$heatmap_data[url]);
+        var toques = p.$heatmap_data[url].filter(function (ponto) { return ponto.type !== 'mousemove'; });
+        if (toques.length) junto[semQuery(url)] = (junto[semQuery(url)] || []).concat(toques);
       });
+      if (!Object.keys(junto).length) return null;
       p.$heatmap_data = junto;
     }
 
@@ -116,31 +121,38 @@
     parar: 'Don’t measure this device',
     voltar: 'Measure this device again',
     fora: 'This device is not being measured.',
-    erro: 'Couldn’t save your choice in this browser.',
+    erro: 'This page is no longer measured, but this browser did not let us save your choice.',
   } : {
     parar: 'Não medir este aparelho',
     voltar: 'Voltar a medir este aparelho',
     fora: 'Este aparelho não está sendo medido.',
-    erro: 'Não deu para guardar a escolha neste navegador.',
+    erro: 'Esta página parou de ser medida, mas este navegador não deixou guardar a escolha.',
   };
 
-  function mostrarEscolha(erro) {
+  var oferece = 'parar'; // o que o botão diz agora
+
+  function mostrarEscolha() {
     var botao = document.querySelector('[data-nao-medir]');
     var estado = document.querySelector('[data-medir-estado]');
     if (!botao || !estado) return;
+    oferece = naoMedir() ? 'voltar' : 'parar';
     botao.hidden = false;
-    botao.textContent = naoMedir() ? TEXTOS.voltar : TEXTOS.parar;
-    estado.textContent = erro ? TEXTOS.erro : naoMedir() ? TEXTOS.fora : '';
+    botao.textContent = TEXTOS[oferece];
+    estado.textContent = recusouSemGuardar ? TEXTOS.erro : naoMedir() ? TEXTOS.fora : '';
   }
 
+  // Faz o que está escrito no botão, e não o contrário do que está guardado:
+  // a escolha pode ter mudado em outra aba.
   function trocarEscolha() {
+    var parar = oferece === 'parar';
     try {
-      if (naoMedir()) window.localStorage.removeItem(MARCA);
-      else window.localStorage.setItem(MARCA, '1');
-      mostrarEscolha(false);
+      if (parar) window.localStorage.setItem(MARCA, '1');
+      else window.localStorage.removeItem(MARCA);
+      recusouSemGuardar = false;
     } catch (e) {
-      mostrarEscolha(true);
+      recusouSemGuardar = parar;
     }
+    mostrarEscolha();
   }
 
   // --- eventos com nome nosso -------------------------------------------
@@ -228,6 +240,11 @@
         disable_session_recording: true,
         disable_surveys: true,
         disable_external_dependency_loading: true,
+        // O pedido /flags não passa pelo before_send: levaria a URL inteira e
+        // continuaria a cada 5 min depois do "Não medir". Não trocar pela
+        // _on_first_load (volta em 5 min) nem por advanced_disable_flags (desliga
+        // a configuração remota, onde fica a lista do mapa de calor).
+        advanced_disable_feature_flags: true,
         before_send: limpar,
         loaded: function (posthog) {
           biblioteca = posthog;
@@ -242,7 +259,9 @@
     document.head.appendChild(s);
   }
 
-  mostrarEscolha(false);
+  mostrarEscolha();
+  window.addEventListener('storage', mostrarEscolha); // mudou em outra aba
+  window.addEventListener('pageshow', mostrarEscolha); // voltou pelo histórico
   observarSecoes();
   if (document.readyState === 'complete') carregar();
   else window.addEventListener('load', carregar);
