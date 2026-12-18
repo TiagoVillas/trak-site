@@ -113,7 +113,7 @@
   } : {
     parar: 'Não medir este aparelho',
     voltar: 'Voltar a medir este aparelho',
-    fora: 'Este aparelho está fora da conta.',
+    fora: 'Este aparelho não está sendo medido.',
     erro: 'Não deu para guardar a escolha neste navegador.',
   };
 

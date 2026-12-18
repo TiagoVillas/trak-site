@@ -207,7 +207,7 @@ check('Vercel não recebe a query', pronta({ url: IG }).va({ type: 'pageview', u
   check('botão: medindo', [p.botao.textContent, p.estado.textContent].join('|'), 'Não medir este aparelho|')
   p.tocarNaoMedir()
   check('botão: fora da conta', [p.botao.textContent, p.estado.textContent].join('|'),
-    'Voltar a medir este aparelho|Este aparelho está fora da conta.')
+    'Voltar a medir este aparelho|Este aparelho não está sendo medido.')
   p.tocarNaoMedir()
   check('volta a medir', p.limpar({ event: 'x', properties: {} }) !== null, true)
   check('botão: de volta', [p.botao.textContent, p.estado.textContent].join('|'), 'Não medir este aparelho|')
