@@ -74,8 +74,9 @@
     ]
   }
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/js/canal.js"></script>
+  <script defer src="/js/medir.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -93,13 +94,13 @@
 
   <main>
   <!-- HERO -->
-  <section class="hero"><div class="container hero-inner">
+  <section class="hero" data-secao="hero"><div class="container hero-inner">
     <div>
       <p class="overline">trak</p>
       <h1>O que você <span class="serif-em">vê</span>,<br>você cumpre.</h1>
       <p class="sub">O trak é o rastreador de hábitos que vira papel de parede: seu progresso na tela de bloqueio do iPhone, célula por célula, todo amanhecer.</p>
       <div class="cta-row" id="baixar">
-        <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP&mt=8" target="_blank" rel="noopener" aria-label="Baixar na App Store"><img src="/img/app-store-badge.svg" width="144" height="48" alt="Baixar na App Store"></a>
+        <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP&mt=8" target="_blank" rel="noopener" data-loja="hero" aria-label="Baixar na App Store"><img src="/img/app-store-badge.svg" width="144" height="48" alt="Baixar na App Store"></a>
         <span class="cta-note">iPhone · iOS 26+ · grátis</span>
       </div>
     </div>
@@ -130,7 +131,7 @@
   </div></section>
 
   <!-- COMO FUNCIONA -->
-  <section class="section" id="como"><div class="container idea">
+  <section class="section" data-secao="how" id="como"><div class="container idea">
     <div class="phone">
       <picture>
         <source srcset="/img/home.webp" type="image/webp">
@@ -149,7 +150,7 @@
   </div></section>
 
   <!-- VÍDEO -->
-  <section class="section demo" id="demo"><div class="container demo-inner">
+  <section class="section demo" data-secao="demo" id="demo"><div class="container demo-inner">
     <p class="overline">veja em ação</p>
     <h2>Cada dia deixa uma <span class="serif-em">marca</span>.</h2>
     <p class="lead">Trinta segundos do wallpaper de hábitos em movimento — do primeiro check ao ano inteiro ganhando forma.</p>
@@ -161,7 +162,7 @@
   </div></section>
 
   <!-- ESTILOS -->
-  <section class="section styles-wrap" id="estilos"><div class="container">
+  <section class="section styles-wrap" data-secao="styles" id="estilos"><div class="container">
     <p class="overline">estilos e paletas</p>
     <h2>Seu progresso vira arte.</h2>
     <p class="lead">Não é um gráfico sem graça: escolha como sua constância aparece na tela — uma coleção de estilos que só cresce.</p>
@@ -224,7 +225,7 @@
   </div></div>
 
   <!-- QUEM FEZ -->
-  <section class="section maker"><div class="container maker-inner">
+  <section class="section maker" data-secao="maker"><div class="container maker-inner">
     <p class="overline">quem fez</p>
     <h2>Feito por uma pessoa. De verdade.</h2>
     <p>Oi, eu sou o Tiago. Construí o trak sozinho, aqui do Brasil, porque queria um rastreador de hábitos que eu não conseguisse ignorar — e nenhum colocava meu progresso onde eu realmente olho: a tela de bloqueio. Cada detalhe, do app ao atalho, passou pelas minhas mãos.</p>
@@ -233,28 +234,28 @@
   </div></section>
 
   <!-- FAQ -->
-  <section class="section"><div class="container faq">
+  <section class="section" data-secao="faq"><div class="container faq">
     <p class="overline">perguntas</p>
     <h2>Antes de começar</h2>
     <p class="lead">As dúvidas mais comuns sobre o trak.</p>
 
-    <details class="qa"><summary>O que tem de graça no trak?</summary>
+    <details class="qa" data-pergunta="free"><summary>O que tem de graça no trak?</summary>
       <p>No plano grátis você acompanha até <strong>2 hábitos</strong> e usa <strong>2 estilos de wallpaper</strong> (Calendário do ano e Mês a mês), sem prazo. O <strong>trak Pro</strong> libera hábitos ilimitados, todos os estilos e a paleta personalizada.</p></details>
-    <details class="qa"><summary>Quanto custa o trak Pro?</summary>
+    <details class="qa" data-pergunta="price"><summary>Quanto custa o trak Pro?</summary>
       <p>O trak Pro tem planos <strong>mensal e anual</strong>, com <strong>14 dias de teste grátis</strong> no plano anual (7 no mensal). As compras são processadas pela App Store da Apple, e você cancela quando quiser nos ajustes da sua conta.</p></details>
-    <details class="qa"><summary>O trak funciona em Android?</summary>
+    <details class="qa" data-pergunta="android"><summary>O trak funciona em Android?</summary>
       <p>Por enquanto o trak é só para iPhone, com iOS 26 ou mais recente.</p></details>
-    <details class="qa"><summary>Como o calendário aparece na tela de bloqueio?</summary>
+    <details class="qa" data-pergunta="lock_screen"><summary>Como o calendário aparece na tela de bloqueio?</summary>
       <p>Um atalho do app Atalhos (Apple Shortcuts) atualiza seu papel de parede automaticamente toda noite. Tem um <a href="/configurar">passo a passo completo aqui</a> — e um <a href="/habitos-na-tela-de-bloqueio">texto sobre por que isso funciona</a>.</p></details>
-    <details class="qa"><summary>Onde meus dados ficam guardados?</summary>
+    <details class="qa" data-pergunta="data"><summary>Onde meus dados ficam guardados?</summary>
       <p>Seus hábitos e preferências são sincronizados de forma privada na sua conta. O trak não vende dados nem usa para publicidade — veja a <a href="/privacidade">política de privacidade</a>.</p></details>
   </div></section>
 
   <!-- FINAL CTA -->
-  <section class="final" id="comecar"><div class="inner">
+  <section class="final" data-secao="start" id="comecar"><div class="inner">
     <h2>Comece o seu ano hoje.</h2>
     <p>Baixe o trak e deixe cada dia marcar o seu calendário.</p>
-    <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP&mt=8" target="_blank" rel="noopener" aria-label="Baixar na App Store"><img src="/img/app-store-badge.svg" width="144" height="48" alt="Baixar na App Store"></a>
+    <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP&mt=8" target="_blank" rel="noopener" data-loja="final" aria-label="Baixar na App Store"><img src="/img/app-store-badge.svg" width="144" height="48" alt="Baixar na App Store"></a>
   </div></section>
   </main>
 
