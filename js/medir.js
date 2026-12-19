@@ -107,7 +107,7 @@
     }
     // Ainda carregando: guardar com a hora em que aconteceu.
     opcoes = opcoes || {};
-    opcoes.timestamp = new Date();
+    opcoes.timestamp = opcoes.timestamp || new Date();
     fila.push([nome, props, opcoes]);
   }
 
@@ -157,16 +157,24 @@
 
   // --- eventos com nome nosso -------------------------------------------
 
-  function chegou(secao) {
-    var nome = secao.getAttribute('data-secao');
-    if (vistos[nome]) return;
-    vistos[nome] = true;
-    registrar('site_section_reached', { section: nome });
-  }
-
   function observarSecoes() {
     var secoes = document.querySelectorAll('[data-secao]');
     if (!secoes.length || !window.IntersectionObserver) return;
+
+    // Quem pula (link para uma parte, tecla End) não passa pelo meio do caminho.
+    // As partes de antes contam junto, 1 ms depois da outra: o funil segue a ordem
+    // e perderia quem chegou ao fim sem elas.
+    function chegou(secao) {
+      var agora = Date.now();
+      for (var i = 0; i < secoes.length; i++) {
+        var nome = secoes[i].getAttribute('data-secao');
+        if (!vistos[nome]) {
+          vistos[nome] = true;
+          registrar('site_section_reached', { section: nome }, { timestamp: new Date(agora++) });
+        }
+        if (secoes[i] === secao) return;
+      }
+    }
 
     // Uma linha no meio da tela: a parte conta quando passa por ela.
     var meio = new IntersectionObserver(function (entradas) {

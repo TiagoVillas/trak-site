@@ -152,12 +152,15 @@ check('idioma en', pronta({ url: 'https://trakapp.com.br/en', lang: 'en' }).limp
   p.cruzarMeio('how'); p.cruzarMeio('how')
   check('seção 1 vez', p.capturas.filter((c) => c.props.section === 'how').length, 1)
   check('nome do evento', p.capturas[0].evento, 'site_section_reached')
-  p.aparecerInteira('start', 0.3)
-  check('a última não conta pela metade', p.capturas.length, 1)
-  p.aparecerInteira('start'); p.aparecerInteira('faq')
-  check('a última conta inteira; as outras, não', p.capturas.map((c) => c.props.section).join(), 'how,start')
+  check('quem chega a uma parte passou pelas de antes', p.capturas.map((c) => c.props.section).join(), 'hero,how')
+  p.aparecerInteira('start', 0.3); p.aparecerInteira('faq')
+  check('a última não conta pela metade, nem outra por aparecer inteira', p.capturas.length, 2)
+  p.aparecerInteira('start')
+  check('a última conta inteira', p.capturas.map((c) => c.props.section).join(), 'hero,how,demo,styles,maker,faq,start')
+  const horas = p.capturas.slice(2).map((c) => c.opcoes.timestamp.getTime())
+  check('no salto, cada parte tem a sua hora, em ordem', horas.every((h, i) => i === 0 || h > horas[i - 1]), true)
   p.cruzarMeio('start')
-  check('a última 1 vez', p.capturas.length, 2)
+  check('a última 1 vez', p.capturas.length, 7)
 
   p.clicarLoja('final', LOJA)
   const l = p.capturas.at(-1)
@@ -180,7 +183,7 @@ check('idioma en', pronta({ url: 'https://trakapp.com.br/en', lang: 'en' }).limp
 {
   // Quem rola ou toca antes de a biblioteca chegar: a visita vem primeiro e
   // cada evento leva a hora em que aconteceu. Fora de ordem, o funil o perde.
-  const p = abrir({ url: IG }); p.cruzarMeio('how')
+  const p = abrir({ url: IG }); p.cruzarMeio('hero')
   const ate = Date.now() + 5; while (Date.now() < ate); // um intervalo que dê para medir
   p.clicarLoja('hero', LOJA); p.pronto(); p.carregar()
   check('a fila sai depois da visita', p.capturas.map((c) => c.evento).join(), '$pageview,site_section_reached,site_store_tapped')

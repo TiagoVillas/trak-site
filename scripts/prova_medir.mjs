@@ -150,6 +150,19 @@ async function saltoPeloMenu() {
   await p.fechar()
 }
 
+async function saltoDeUmaVez() {
+  // Link de outra página direto para uma parte, e depois a tecla End, sem passar
+  // pelo meio do caminho.
+  const p = await abrir({ largura: 1440, altura: 900 })
+  await p.pagina.goto(`${SITE}/#estilos`)
+  await esperar(() => partes(p).includes('styles'))
+  check('link direto para uma parte conta as de antes', partes(p), 'hero,how,demo,styles')
+  await p.pagina.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 1e7) })
+  await esperar(() => partes(p).includes('start'))
+  check('ir direto ao fim conta todas', partes(p), PARTES)
+  await p.fechar()
+}
+
 const semFlags = (p) => !p.posthog().some((x) => x.url.includes('/flags'))
 
 async function semConfiguracao() {
@@ -223,7 +236,7 @@ async function foraDoAr() {
 const telas = [[390, 664], [390, 844], [820, 1180], [1440, 900], [2560, 1440]]
 try {
   // O toque na loja tem limite de tempo: só depois dele entram as rolagens, que pesam.
-  const inicio = Promise.all([visita(), saida(), saltoPeloMenu(), naoMedir(), foraDoAr(), semConfiguracao(), abaEsquecida(), abaMedida(), callback('/strava/callback'), callback('/google/callback')])
+  const inicio = Promise.all([visita(), saida(), saltoPeloMenu(), saltoDeUmaVez(), naoMedir(), foraDoAr(), semConfiguracao(), abaEsquecida(), abaMedida(), callback('/strava/callback'), callback('/google/callback')])
   await new Promise((r) => setTimeout(r, 4000))
   await Promise.all([inicio, ...telas.flatMap(([l, a]) => ['/', '/en'].map((r) => rolagem(l, a, r)))])
 } finally {
