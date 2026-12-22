@@ -121,15 +121,18 @@
     parar: 'Don’t measure this device',
     voltar: 'Measure this device again',
     fora: 'This device is not being measured.',
+    voltou: 'This device is being measured again.',
     erro: 'This page is no longer measured, but this browser did not let us save your choice.',
   } : {
     parar: 'Não medir este aparelho',
     voltar: 'Voltar a medir este aparelho',
     fora: 'Este aparelho não está sendo medido.',
+    voltou: 'Este aparelho voltou a ser medido.',
     erro: 'Esta página parou de ser medida, mas este navegador não deixou guardar a escolha.',
   };
 
   var oferece = 'parar'; // o que o botão diz agora
+  var voltou = false; // acabou de voltar a medir: o leitor de tela precisa ouvir isso
 
   function mostrarEscolha() {
     var botao = document.querySelector('[data-nao-medir]');
@@ -138,7 +141,7 @@
     oferece = naoMedir() ? 'voltar' : 'parar';
     botao.hidden = false;
     botao.textContent = TEXTOS[oferece];
-    estado.textContent = recusouSemGuardar ? TEXTOS.erro : naoMedir() ? TEXTOS.fora : '';
+    estado.textContent = recusouSemGuardar ? TEXTOS.erro : naoMedir() ? TEXTOS.fora : voltou ? TEXTOS.voltou : '';
   }
 
   // Faz o que está escrito no botão, e não o contrário do que está guardado:
@@ -149,6 +152,7 @@
       if (parar) window.localStorage.setItem(MARCA, '1');
       else window.localStorage.removeItem(MARCA);
       recusouSemGuardar = false;
+      voltou = !parar;
     } catch (e) {
       recusouSemGuardar = parar;
     }

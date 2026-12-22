@@ -222,13 +222,15 @@ check('Vercel não recebe a query', pronta({ url: IG }).va({ type: 'pageview', u
 {
   const p = pronta({ url: 'https://trakapp.com.br/privacidade' })
   check('botão aparece', p.botao.hidden, false)
+  check('ao abrir a página, nada é anunciado', p.estado.textContent, '')
   check('botão: medindo', [p.botao.textContent, p.estado.textContent].join('|'), 'Não medir este aparelho|')
   p.tocarNaoMedir()
   check('botão: fora da conta', [p.botao.textContent, p.estado.textContent].join('|'),
     'Voltar a medir este aparelho|Este aparelho não está sendo medido.')
   p.tocarNaoMedir()
   check('volta a medir', p.limpar({ event: 'x', properties: {} }) !== null, true)
-  check('botão: de volta', [p.botao.textContent, p.estado.textContent].join('|'), 'Não medir este aparelho|')
+  check('botão: de volta, e o leitor de tela ouve', [p.botao.textContent, p.estado.textContent].join('|'),
+    'Não medir este aparelho|Este aparelho voltou a ser medido.')
   check('não sobra marca', JSON.stringify(p.local), '{}')
 }
 {
@@ -236,7 +238,8 @@ check('Vercel não recebe a query', pronta({ url: IG }).va({ type: 'pageview', u
   check('botão en: fora da conta', [p.botao.textContent, p.estado.textContent].join('|'),
     'Measure this device again|This device is not being measured.')
   p.tocarNaoMedir()
-  check('botão en: medindo', p.botao.textContent, 'Don’t measure this device')
+  check('botão en: de volta, e o leitor de tela ouve', [p.botao.textContent, p.estado.textContent].join('|'),
+    'Don’t measure this device|This device is being measured again.')
 }
 {
   const p = pronta({ url: 'https://trakapp.com.br/privacidade', semStorage: true }); p.tocarNaoMedir()
