@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>How to put your habits on your iPhone Lock Screen — trak</title>
-  <meta name="description" content="Step by step to get the trak habit calendar on your iPhone Lock Screen wallpaper: install the shortcut, create the daily automation in the Shortcuts app, and test it.">
+  <meta name="description" content="Step by step to get the trak habit calendar on your iPhone Lock Screen wallpaper: put a photo on your Lock Screen, install the shortcut, test it and turn on the automation.">
   <link rel="canonical" href="https://trakapp.com.br/en/set-up">
   <link rel="alternate" hreflang="pt-BR" href="https://trakapp.com.br/configurar">
   <link rel="alternate" hreflang="en" href="https://trakapp.com.br/en/set-up">
@@ -45,15 +45,15 @@
       { "@type": "HowToTool", "name": "Shortcuts app (Apple)" }
     ],
     "step": [
-      { "@type": "HowToStep", "name": "Create habits and generate the wallpaper",
-        "text": "In trak, create your habits and generate the wallpaper by picking a style and a palette. The app saves the image the shortcut will use." },
-      { "@type": "HowToStep", "name": "Add the shortcut",
-        "text": "Open the link to the 'Atualizar Wallpaper trak' shortcut and tap Add Shortcut. Do not rename the shortcut.",
-        "url": "https://www.icloud.com/shortcuts/7956060ebcc44ce2a4ac5a19052c76bf" },
-      { "@type": "HowToStep", "name": "Create the daily automation",
-        "text": "In the Shortcuts app, open the Automation tab, tap +, choose Time of Day at 12:05 AM set to Daily, add the Run Shortcut action and select 'Atualizar Wallpaper trak'. Keep Run Immediately turned on, so it never asks first." },
+      { "@type": "HowToStep", "name": "Put a photo on your Lock Screen",
+        "text": "Touch and hold the Lock Screen, tap +, choose Photos and pick any photo. Then tap Add and Set as Wallpaper Pair. This is the wallpaper the shortcut will swap for your trak." },
+      { "@type": "HowToStep", "name": "Install the shortcut",
+        "text": "Open the link to the trak Wallpaper shortcut on your iPhone and add it. When it asks for the wallpaper, pick the photo wallpaper you just created. On iOS 27 it also asks for the time: choose 12:05 AM (00:05). Do not rename the shortcut.",
+        "url": "https://www.icloud.com/shortcuts/810c7e277d8745449eee2e01cde298cc" },
       { "@type": "HowToStep", "name": "Test it",
-        "text": "Run the shortcut once, go to your Lock Screen and check. From then on the wallpaper updates on its own every night." }
+        "text": "Run the trak Wallpaper shortcut once, go to your Lock Screen and check that your trak is there." },
+      { "@type": "HowToStep", "name": "Turn on the automation",
+        "text": "On iOS 27, the 12:05 AM (00:05) automation comes with the shortcut but arrives turned off: open the shortcut in the Shortcuts app, tap the 12:05 AM trigger and turn on Automation. On iOS 26, use the Automation tab to create a Time of Day automation, at 12:05 AM, daily, select Run Immediately, tap Next and choose the trak Wallpaper shortcut." }
     ]
   }
   </script>
@@ -75,13 +75,13 @@
   <main class="prose">
     <p class="breadcrumb"><a href="/en">Home</a> › Set up</p>
     <h1>How to put your habits on your Lock Screen</h1>
-    <p class="lead-p">trak draws your progress as a calendar, and an iPhone shortcut puts that image on your Lock Screen — refreshing on its own every night. It takes about 5 minutes to set up.</p>
+    <p class="lead-p">trak draws your progress as a wallpaper, and an iPhone shortcut puts that image on your Lock Screen, on its own, every night. You set it up once, in about 5 minutes.</p>
 
     <h2>Before you start</h2>
     <ul class="prereq">
-      <li>An iPhone running <strong>iOS 26</strong> or later</li>
-      <li>The <strong>trak</strong> app installed, with at least one habit created</li>
-      <li>The <strong>Shortcuts</strong> app (it comes with your iPhone — if you deleted it, download it again from the App Store)</li>
+      <li><span>An iPhone running <strong>iOS 26</strong> or later</span></li>
+      <li><span>The <strong>trak</strong> app installed, with your account created and your wallpaper chosen</span></li>
+      <li><span>The <strong>Shortcuts</strong> app (it comes with your iPhone — if you deleted it, download it again from the App Store)</span></li>
     </ul>
 
     <hr>
@@ -90,8 +90,13 @@
     <div class="tut-step">
       <div class="num">1</div>
       <div class="body">
-        <h3>Create habits and generate the wallpaper</h3>
-        <p>In trak, add the habits you want to track and generate the wallpaper by picking a <strong>style</strong> (year calendar, monthly grid, spiral, and so on) and a <strong>palette</strong>. The app saves that image — it's the one the shortcut will use.</p>
+        <h3>Put a photo on your Lock Screen</h3>
+        <p>Any photo works. It's the one the shortcut will swap for your trak every night.</p>
+        <ol>
+          <li>Touch and hold the Lock Screen, then tap <span class="kbd">+</span>.</li>
+          <li>Choose <span class="kbd">Photos</span> and pick any photo.</li>
+          <li>Tap <span class="kbd">Add</span>, then <span class="kbd">Set as Wallpaper Pair</span>.</li>
+        </ol>
       </div>
     </div>
 
@@ -99,10 +104,18 @@
     <div class="tut-step">
       <div class="num">2</div>
       <div class="body">
-        <h3>Add the shortcut</h3>
-        <p>Open the official trak shortcut on your iPhone and tap <span class="kbd">Add Shortcut</span>.</p>
-        <a class="btn-inline" href="https://www.icloud.com/shortcuts/7956060ebcc44ce2a4ac5a19052c76bf" target="_blank" rel="noopener">Open the “Atualizar Wallpaper trak” shortcut ↗</a>
-        <div class="callout"><strong>Important:</strong> don't rename the shortcut. The automation in the next step looks it up by its exact name, “Atualizar Wallpaper trak”.</div>
+        <h3>Install the shortcut</h3>
+        <p>Open the official trak shortcut on your iPhone. If an iCloud page appears, tap <span class="kbd">Get Shortcut</span>.</p>
+        <a class="btn-inline" href="https://www.icloud.com/shortcuts/810c7e277d8745449eee2e01cde298cc" target="_blank" rel="noopener">Open the “trak Wallpaper” shortcut ↗</a>
+        <p><strong>On iOS 27</strong>:</p>
+        <ol>
+          <li>Tap <span class="kbd">Set Up Shortcut</span>.</li>
+          <li>For the time, choose <span class="kbd">12:05 AM</span> (00:05). If it shows another time, change it. Then tap <span class="kbd">Next</span>.</li>
+          <li>For the wallpaper, tap <span class="kbd">Choose</span> and pick the photo wallpaper you just created.</li>
+          <li>Tap <span class="kbd">Add Shortcut</span>. If the button doesn't respond, tap <span class="kbd">Skip</span>: your answers are kept anyway.</li>
+        </ol>
+        <p><strong>On iOS 26</strong>, tap <span class="kbd">Add Shortcut</span> (or <span class="kbd">Set Up Shortcut</span>). When it asks which wallpaper to change, pick the photo wallpaper you just created. If it asks for the time, choose 12:05 AM.</p>
+        <div class="callout"><strong>Important:</strong> don't rename the shortcut. trak looks it up by its exact name, “trak Wallpaper”.</div>
       </div>
     </div>
 
@@ -110,16 +123,9 @@
     <div class="tut-step">
       <div class="num">3</div>
       <div class="body">
-        <h3>Create the daily automation</h3>
-        <p>This is what makes the Lock Screen refresh on its own. In the <strong>Shortcuts</strong> app:</p>
-        <ol>
-          <li>Open the <span class="kbd">Automation</span> tab (in the bottom bar).</li>
-          <li>Tap <span class="kbd">+</span> (top right) — the <span class="kbd">New Automation</span> screen opens.</li>
-          <li>Choose <span class="kbd">Time of Day</span>, set it to <span class="kbd">12:05 AM</span> and <span class="kbd">Daily</span>. Continue.</li>
-          <li>Add the <span class="kbd">Run Shortcut</span> action and select <span class="kbd">Atualizar Wallpaper trak</span>.</li>
-          <li>Leave <span class="kbd">Run Immediately</span> turned on (instead of <span class="kbd">Run After Confirmation</span>) and finish.</li>
-        </ol>
-        <p class="muted">Why 12:05 AM? Because just after midnight your Lock Screen already reflects the new day.</p>
+        <h3>Test it now</h3>
+        <p>Don't wait until midnight to find out whether it worked. In the <strong>Shortcuts</strong> app, run <strong>trak Wallpaper</strong> once: on iOS 27, tap the ▶ on its card; on iOS 26, tap the card. The first time, your iPhone may ask for permission: allow it.</p>
+        <p>Then go to your <strong>Lock Screen</strong> and check: your trak should be there.</p>
       </div>
     </div>
 
@@ -127,9 +133,23 @@
     <div class="tut-step">
       <div class="num">4</div>
       <div class="body">
-        <h3>Test it now</h3>
-        <p>Don't wait until midnight to find out whether it worked. Open the <strong>Atualizar Wallpaper trak</strong> shortcut and tap it to run once. The first time, your iPhone may ask for permission to change the wallpaper — allow it.</p>
-        <p>Then go to your <strong>Lock Screen</strong> and check: your habit calendar should be there. From here on, it updates on its own every night while you sleep.</p>
+        <h3>Turn on the automation</h3>
+        <p>This is what makes the Lock Screen change on its own.</p>
+        <p><strong>On iOS 27</strong>, the automation comes inside the shortcut, but it arrives turned off:</p>
+        <ol>
+          <li>In the <strong>Shortcuts</strong> app, open trak Wallpaper: tap the card, not the ▶.</li>
+          <li>At the top, tap the <span class="kbd">12:05 AM</span> (00:05) trigger.</li>
+          <li>Turn on <span class="kbd">Automation</span> and keep <span class="kbd">Notify</span> off.</li>
+        </ol>
+        <p>If there's another trigger turned off, the one for trak's notification, turn it on too: it changes your screen right away when a run comes in.</p>
+        <p><strong>On iOS 26</strong>, you create the automation:</p>
+        <ol>
+          <li>In the <strong>Shortcuts</strong> app, open the <span class="kbd">Automation</span> tab and create a new one.</li>
+          <li>Choose <span class="kbd">Time of Day</span>, <span class="kbd">12:05 AM</span>, <span class="kbd">Daily</span>.</li>
+          <li>On the same screen, select <span class="kbd">Run Immediately</span>, keep <span class="kbd">Notify When Run</span> off and tap <span class="kbd">Next</span>.</li>
+          <li>Choose the <span class="kbd">trak Wallpaper</span> shortcut. If you see <span class="kbd">Done</span>, tap it.</li>
+        </ol>
+        <p class="muted">Why 12:05 AM? So your iPhone wakes up on the new day.</p>
       </div>
     </div>
 
@@ -137,10 +157,13 @@
 
     <h2>Something went wrong?</h2>
     <div class="note">
-      <p><strong>The wallpaper didn't change.</strong> Run the shortcut manually once (Step 4). If your iPhone asked for permission and you denied it, go to Settings › trak / Shortcuts and grant access.</p>
-      <p><strong>The automation doesn't fire.</strong> In the Automation tab, check that it's enabled and that “Run Immediately” is on — otherwise your iPhone just sends a notification instead of changing the wallpaper.</p>
-      <p style="margin-bottom:0;"><strong>I renamed the shortcut by accident.</strong> Rename it back to <em>Atualizar Wallpaper trak</em>, or reinstall it from the link in Step 2 and redo the automation.</p>
+      <p><strong>The wallpaper didn't change, or the wrong one did.</strong> In the Shortcuts app, open trak Wallpaper to edit it (on iOS 27, tap the card, not the ▶; on iOS 26, tap ···). In the action that sets the wallpaper, tap the wallpaper name and pick the photo one, from Step 1. Run it again.</p>
+      <p><strong>It doesn't change on its own at night.</strong> Check that the automation is on (Step 4). On iOS 26 it also has to be set to “Run Immediately”; otherwise your iPhone only sends a notification and waits for you to confirm.</p>
+      <p style="margin-bottom:0;"><strong>I renamed the shortcut by accident.</strong> Change the name back to <em>trak Wallpaper</em>, or delete the renamed one, install it again from the link in Step 2 and turn the automation back on (Step 4).</p>
     </div>
+
+    <h2>Already using the old shortcut?</h2>
+    <p>If yours is called “Atualizar Wallpaper trak”, the nightly automation keeps working. What stops is the button in the app that runs the shortcut right away, and the Control Center control. To switch: install the new one (Step 2) and, for the wallpaper, pick the one that already shows your trak. Test it, turn on the new automation, and only then delete the old automation and the old shortcut. If the app asks you to reinstall the shortcut, do the same, even if yours is already called trak Wallpaper.</p>
 
     <p style="margin-top:32px;">Still stuck? Write to <a href="mailto:contato@trakapp.com.br">contato@trakapp.com.br</a> and I'll help you out.</p>
   </main>

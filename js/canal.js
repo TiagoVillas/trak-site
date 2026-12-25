@@ -32,6 +32,7 @@
     rd: 'reddit',
     th: 'threads',
     fb: 'facebook',
+    share: 'share', // link que o app manda junto do wallpaper compartilhado
   };
 
   var CHAVE = 'trak_canal';

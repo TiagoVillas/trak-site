@@ -61,14 +61,14 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "What do you get for free in trak?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The free plan tracks up to 2 habits and includes 2 wallpaper styles (Year calendar and Month by month), with no time limit. trak Pro unlocks unlimited habits, every style and the custom palette." } },
+      { "@type": "Question", "name": "Can I try trak for free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The annual plan starts with a 14-day free trial with everything unlocked: unlimited habits, every style and every palette. When the trial ends, the subscription is charged automatically; to pay nothing, cancel at least 24 hours before. The trial is once per Apple Account." } },
       { "@type": "Question", "name": "How much does trak Pro cost?",
-        "acceptedAnswer": { "@type": "Answer", "text": "trak Pro comes as a monthly or an annual plan, with a 14-day free trial on the annual plan (7 days on the monthly one). Purchases are handled by Apple's App Store." } },
+        "acceptedAnswer": { "@type": "Answer", "text": "In the US, $19.99 a year with a 14-day free trial, or $2.99 a month. Prices vary by country. Purchases are handled by Apple's App Store, and you can cancel any time in your account settings." } },
       { "@type": "Question", "name": "Does trak work on Android?",
         "acceptedAnswer": { "@type": "Answer", "text": "For now trak is iPhone only, running iOS 26 or later." } },
       { "@type": "Question", "name": "How does the calendar show up on the Lock Screen?",
-        "acceptedAnswer": { "@type": "Answer", "text": "A shortcut in Apple's Shortcuts app updates your wallpaper automatically every night. There is a full step-by-step guide on the Set up page." } },
+        "acceptedAnswer": { "@type": "Answer", "text": "A shortcut in Apple's Shortcuts app updates your wallpaper on its own, every morning. There is a full step-by-step guide on the Set up page." } },
       { "@type": "Question", "name": "Where is my data stored?",
         "acceptedAnswer": { "@type": "Answer", "text": "Your habits and preferences sync privately to your account on Supabase infrastructure, over encrypted connections. trak does not sell your data and does not use it for advertising." } }
     ]
@@ -98,10 +98,10 @@
     <div>
       <p class="overline">trak</p>
       <h1>What you <span class="serif-em">see</span>,<br>you do.</h1>
-      <p class="sub">Your iPhone Lock Screen becomes a calendar of your habits: one cell fills in for every day you follow through, every morning.</p>
+      <p class="sub">Your iPhone Lock Screen becomes a calendar of your habits: every day you follow through lights up one cell.</p>
       <div class="cta-row" id="download">
         <a class="appstore-badge" href="https://apps.apple.com/app/apple-store/id6771655767?pt=128788891&ct=LP-en&mt=8" target="_blank" rel="noopener" data-loja="hero" aria-label="Download on the App Store"><img src="/img/app-store-badge-en.svg" width="144" height="48" alt="Download on the App Store"></a>
-        <span class="cta-note">iPhone · iOS 26+ · free</span>
+        <span class="cta-note">iPhone · iOS 26+ · 14-day free trial on the annual plan</span>
       </div>
     </div>
     <div class="phone">
@@ -142,8 +142,8 @@
       <p class="overline">how it works</p>
       <h2>Your progress, where you can't ignore it.</h2>
       <ul class="steps">
-        <li><span class="n">1</span><span class="t"><b>Mark the habit as done.</b> <span>One cell lights up in the year calendar.</span></span></li>
-        <li><span class="n">2</span><span class="t"><b>The calendar becomes your wallpaper.</b> <span>A shortcut updates the Lock Screen every night.</span></span></li>
+        <li><span class="n">1</span><span class="t"><b>Mark the habit as done.</b> <span>The day gets its color in the year calendar.</span></span></li>
+        <li><span class="n">2</span><span class="t"><b>The calendar becomes your wallpaper.</b> <span>A shortcut updates the Lock Screen every morning.</span></span></li>
         <li><span class="n">3</span><span class="t"><b>You watch the year take shape.</b> <span>Every time you pick up your phone.</span></span></li>
       </ul>
     </div>
@@ -153,7 +153,7 @@
   <section class="section demo" data-secao="demo" id="demo"><div class="container demo-inner">
     <p class="overline">see it in action</p>
     <h2>Every day leaves a <span class="serif-em">mark</span>.</h2>
-    <p class="lead">Thirty seconds of the habit wallpaper in motion — from the first check to a whole year taking shape.</p>
+    <p class="lead">Thirty seconds of the habit wallpaper in motion — from the first check to a whole year taking shape. (Video in Portuguese.)</p>
     <div class="phone demo-phone">
       <video controls preload="none" playsinline poster="/img/promo-poster.webp" width="720" height="1280" aria-label="trak demo video">
         <source src="/img/promo.mp4" type="video/mp4">
@@ -169,8 +169,8 @@
 
     <div class="styles-grid">
       <figure class="style-card">
-        <img src="/img/modes/year.webp" width="480" height="1043" alt="trak wallpaper in the Year calendar style: a grid with one small square per day, completed days in orange" loading="lazy">
-        <figcaption><b>Year calendar</b><span>A whole year, one small square per day.</span></figcaption>
+        <img src="/img/modes/year.webp" width="480" height="1043" alt="trak wallpaper in the Year in days style: a grid with one small square per day, completed days in orange" loading="lazy">
+        <figcaption><b>Year in days</b><span>A whole year, one small square per day.</span></figcaption>
       </figure>
       <figure class="style-card">
         <img src="/img/modes/monthly.webp" width="480" height="1043" alt="trak wallpaper in the Month by month style: twelve mini calendars" loading="lazy">
@@ -182,7 +182,7 @@
       </figure>
       <figure class="style-card">
         <img src="/img/modes/streak.webp" width="480" height="1043" alt="trak wallpaper in the Consistency style: the percentage of days completed, front and center" loading="lazy">
-        <figcaption><b>Consistency</b><span>The percentage of days you followed through.</span></figcaption>
+        <figcaption><b>Consistency</b><span>Your rhythm over the last 15 days, as a percentage.</span></figcaption>
       </figure>
       <figure class="style-card">
         <img src="/img/modes/pulse.webp" width="480" height="1043" alt="trak wallpaper in the Pulse style: the last 90 days drawn as a heartbeat" loading="lazy">
@@ -200,8 +200,8 @@
         <figure><img src="/img/modes/year-tide.webp" width="480" height="1043" alt="Tide palette: shades of blue on a dark background" loading="lazy"><figcaption>Tide</figcaption></figure>
         <figure><img src="/img/modes/year-moss.webp" width="480" height="1043" alt="Moss palette: shades of green on a dark background" loading="lazy"><figcaption>Moss</figcaption></figure>
       </div>
-      <p class="palette-note">Three hand-drawn palettes — <b>Ember</b>, <b>Tide</b> and <b>Moss</b> — plus one that is entirely yours, with background, accent and gradient editable cell by cell.</p>
-      <p class="pricing-note">Free: 2 habits and 2 styles, with no time limit. <b>trak Pro</b> unlocks everything — with a 14-day trial on the annual plan.</p>
+      <p class="palette-note">Hand-drawn palettes, like <b>Ember</b>, <b>Tide</b> and <b>Moss</b>, and one that is entirely yours, with background, accent and gradient editable cell by cell. Or your own photo, with your progress on top.</p>
+      <p class="pricing-note">trak is a subscription: a 14-day free trial on the annual plan, with <b>everything unlocked</b>.</p>
     </div>
   </div></section>
 
@@ -239,16 +239,16 @@
     <h2>Before you start</h2>
     <p class="lead">The most common questions about trak.</p>
 
-    <details class="qa" data-pergunta="free"><summary>What do you get for free in trak?</summary>
-      <p>The free plan tracks up to <strong>2 habits</strong> and includes <strong>2 wallpaper styles</strong> (Year calendar and Month by month), with no time limit. <strong>trak Pro</strong> unlocks unlimited habits, every style and the custom palette.</p></details>
+    <details class="qa" data-pergunta="free"><summary>Can I try trak for free?</summary>
+      <p>Yes. The annual plan starts with a <strong>14-day free trial</strong> with everything unlocked: unlimited habits, every style and every palette. When the trial ends, the subscription is charged automatically; to pay nothing, cancel at least 24 hours before. The trial is once per Apple Account.</p></details>
     <details class="qa" data-pergunta="price"><summary>How much does trak Pro cost?</summary>
-      <p>trak Pro comes as a <strong>monthly or an annual plan</strong>, with a <strong>14-day free trial</strong> on the annual plan (7 days on the monthly one). Purchases are handled by Apple's App Store, and you can cancel any time in your account settings.</p></details>
+      <p>In the US, <strong>$19.99 a year</strong> with a 14-day free trial, or <strong>$2.99 a month</strong>. Prices vary by country. Purchases are handled by Apple's App Store, and you can cancel any time in your account settings.</p></details>
     <details class="qa" data-pergunta="android"><summary>Does trak work on Android?</summary>
       <p>For now trak is iPhone only, running iOS 26 or later.</p></details>
     <details class="qa" data-pergunta="lock_screen"><summary>How does the calendar show up on the Lock Screen?</summary>
-      <p>A shortcut in Apple's Shortcuts app updates your wallpaper automatically every night. There is a <a href="/en/set-up">full step-by-step guide here</a>.</p></details>
+      <p>A shortcut in Apple's Shortcuts app updates your wallpaper on its own, every morning. There is a <a href="/en/set-up">full step-by-step guide here</a>.</p></details>
     <details class="qa" data-pergunta="data"><summary>Where is my data stored?</summary>
-      <p>Your habits and preferences sync privately to your account. trak does not sell your data and does not use it for advertising — see the <a href="/en/privacy">privacy policy</a>.</p></details>
+      <p>Your habits and preferences sync privately to your account on Supabase infrastructure, over encrypted connections. trak does not sell your data and does not use it for advertising — see the <a href="/en/privacy">privacy policy</a>.</p></details>
   </div></section>
 
   <!-- FINAL CTA -->
