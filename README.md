@@ -65,7 +65,7 @@ python3 -m http.server 8765   # http://localhost:8765/index.html
 Atenção: as URLs limpas (`/configurar`) só funcionam no Vercel. Local, acesse os
 `.html` diretamente — no servidor estático simples elas dão 404 (esperado).
 
-Testes: `for t in canal i18n medir medir-paginas; do node js/$t.test.mjs || break; done`
+Testes: `for t in canal i18n medir medir-paginas fatos; do node js/$t.test.mjs || break; done`
 
 Medição no navegador, com a rede interceptada (ver `CLAUDE.md` §Medição):
 `PLAYWRIGHT_DE=../trak/marketing/maquina node scripts/prova_medir.mjs`

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Como pôr seus hábitos no lock screen do iPhone — trak</title>
-  <meta name="description" content="Passo a passo para deixar o calendário de hábitos do trak no wallpaper do lock screen do iPhone: instale o atalho, crie a automação diária no app Atalhos e teste.">
+  <meta name="description" content="Passo a passo para deixar o calendário de hábitos do trak no wallpaper do lock screen do iPhone: ponha uma foto na tela de bloqueio, instale o atalho, teste e ligue a automação.">
   <link rel="canonical" href="https://trakapp.com.br/configurar">
   <link rel="alternate" hreflang="pt-BR" href="https://trakapp.com.br/configurar">
   <link rel="alternate" hreflang="en" href="https://trakapp.com.br/en/set-up">
@@ -45,15 +45,15 @@
       { "@type": "HowToTool", "name": "App Atalhos (Apple Shortcuts)" }
     ],
     "step": [
-      { "@type": "HowToStep", "name": "Crie hábitos e gere o wallpaper",
-        "text": "No trak, crie seus hábitos e gere o wallpaper escolhendo um modo e uma paleta. O app salva a imagem que o atalho vai usar." },
-      { "@type": "HowToStep", "name": "Adicione o atalho",
-        "text": "Abra o link do atalho 'Atualizar Wallpaper trak' e toque em Adicionar Atalho. Não renomeie o atalho.",
-        "url": "https://www.icloud.com/shortcuts/7956060ebcc44ce2a4ac5a19052c76bf" },
-      { "@type": "HowToStep", "name": "Crie a automação diária",
-        "text": "No app Atalhos, vá na aba Automação, toque em +, escolha Hora do Dia às 00:05 diariamente, ação Executar Atalho e selecione 'Atualizar Wallpaper trak'. Marque para executar imediatamente, sem perguntar." },
+      { "@type": "HowToStep", "name": "Coloque uma foto na tela de bloqueio",
+        "text": "Segure na tela de bloqueio, toque em +, escolha Fotos e selecione qualquer foto. Depois toque em Adicionar e em Definir como Par de Imagens de Fundo. É esse wallpaper que o atalho vai trocar pelo seu trak." },
+      { "@type": "HowToStep", "name": "Instale o atalho",
+        "text": "Abra o link do atalho trak Wallpaper no iPhone (se aparecer a página do iCloud, toque em Obter Atalho) e adicione. Quando ele perguntar o wallpaper, escolha o de foto que você acabou de criar. No iOS 27 ele também pergunta o horário: escolha 00:05. Não renomeie o atalho.",
+        "url": "https://www.icloud.com/shortcuts/810c7e277d8745449eee2e01cde298cc" },
       { "@type": "HowToStep", "name": "Teste",
-        "text": "Rode o atalho uma vez, vá para a tela de bloqueio e confira. A partir daí o wallpaper se atualiza sozinho toda noite." }
+        "text": "Rode o atalho trak Wallpaper uma vez (no iOS 27, toque no ▶ do cartão; no iOS 26, toque no cartão), vá para a tela de bloqueio e confira se o seu trak está lá." },
+      { "@type": "HowToStep", "name": "Ligue a automação",
+        "text": "No iOS 27, a automação das 00:05 já vem no atalho, mas chega desligada: abra o atalho no app Atalhos, toque na seta ao lado de 00:05 e ligue Automação. Faça o mesmo no gatilho da notificação do trak. No iOS 26, crie na aba Automação uma de Hora do Dia, às 00:05, diariamente, marque Executar Imediatamente, toque em Seguinte e escolha o atalho trak Wallpaper." }
     ]
   }
   </script>
@@ -75,13 +75,13 @@
   <main class="prose">
     <p class="breadcrumb"><a href="/">Início</a> › Configurar</p>
     <h1>Como pôr seus hábitos no lock screen</h1>
-    <p class="lead-p">O trak desenha seu progresso num calendário e um atalho do iPhone coloca essa imagem no seu lock screen — atualizando sozinho toda noite. Leva cerca de 5 minutos para configurar.</p>
+    <p class="lead-p">O trak desenha seu progresso num wallpaper, e um atalho do iPhone põe essa imagem na sua tela de bloqueio, sozinho, toda noite. Você configura uma vez, em uns 5 minutos.</p>
 
     <h2>Antes de começar</h2>
     <ul class="prereq">
-      <li>iPhone com <strong>iOS 26</strong> ou mais recente</li>
-      <li>O app <strong>trak</strong> instalado, com pelo menos um hábito criado</li>
-      <li>O app <strong>Atalhos</strong> (vem com o iPhone — se você apagou, baixe de novo na App Store)</li>
+      <li><span>iPhone com <strong>iOS 26</strong> ou mais recente</span></li>
+      <li><span>O app <strong>trak</strong> instalado, com a sua conta criada e o wallpaper escolhido</span></li>
+      <li><span>O app <strong>Atalhos</strong> (vem com o iPhone — se você apagou, baixe de novo na App Store)</span></li>
     </ul>
 
     <hr>
@@ -90,8 +90,13 @@
     <div class="tut-step">
       <div class="num">1</div>
       <div class="body">
-        <h3>Crie hábitos e gere o wallpaper</h3>
-        <p>No trak, adicione os hábitos que você quer acompanhar e gere o wallpaper escolhendo um <strong>modo</strong> (ex.: Calendário do ano, Mês a mês, Espiral) e uma <strong>paleta</strong>. O app salva essa imagem — é ela que o atalho vai usar.</p>
+        <h3>Coloque uma foto na tela de bloqueio</h3>
+        <p>Qualquer foto serve. É ela que o atalho vai trocar pelo seu trak toda noite.</p>
+        <ol>
+          <li>Segure na tela de bloqueio e toque em <span class="kbd">+</span>.</li>
+          <li>Escolha <span class="kbd">Fotos</span> e selecione qualquer foto.</li>
+          <li>Toque em <span class="kbd">Adicionar</span> e em <span class="kbd">Definir como Par de Imagens de Fundo</span>.</li>
+        </ol>
       </div>
     </div>
 
@@ -99,10 +104,18 @@
     <div class="tut-step">
       <div class="num">2</div>
       <div class="body">
-        <h3>Adicione o atalho</h3>
-        <p>Abra o atalho oficial do trak no seu iPhone e toque em <span class="kbd">Adicionar Atalho</span>.</p>
-        <a class="btn-inline" href="https://www.icloud.com/shortcuts/7956060ebcc44ce2a4ac5a19052c76bf" target="_blank" rel="noopener">Abrir o atalho “Atualizar Wallpaper trak” ↗</a>
-        <div class="callout"><strong>Importante:</strong> não renomeie o atalho. A automação do próximo passo procura por ele pelo nome exato “Atualizar Wallpaper trak”.</div>
+        <h3>Instale o atalho</h3>
+        <p>Abra o atalho oficial do trak no seu iPhone. Se aparecer a página do iCloud, toque em <span class="kbd">Obter Atalho</span>.</p>
+        <a class="btn-inline" href="https://www.icloud.com/shortcuts/810c7e277d8745449eee2e01cde298cc" target="_blank" rel="noopener">Abrir o atalho “trak Wallpaper” ↗</a>
+        <p><strong>No iOS 27</strong>:</p>
+        <ol>
+          <li>Toque em <span class="kbd">Configurar Atalho</span>.</li>
+          <li>No horário, escolha <span class="kbd">00:05</span> (se aparecer outra hora, mude) e toque em <span class="kbd">Seguinte</span>.</li>
+          <li>No wallpaper, toque em <span class="kbd">Escolher</span> e pegue o de foto que você acabou de criar.</li>
+          <li>Toque em <span class="kbd">Adicionar Atalho</span>. Se o botão não responder, toque em <span class="kbd">Ignorar</span>: as respostas ficam salvas mesmo assim.</li>
+        </ol>
+        <p><strong>No iOS 26</strong>, toque em <span class="kbd">Adicionar Atalho</span> (ou <span class="kbd">Configurar Atalho</span>). Quando ele perguntar qual wallpaper trocar, escolha o de foto que você acabou de criar. Se perguntar o horário, escolha 00:05.</p>
+        <div class="callout"><strong>Importante:</strong> não renomeie o atalho. O trak procura por ele pelo nome exato, “trak Wallpaper”.</div>
       </div>
     </div>
 
@@ -110,16 +123,9 @@
     <div class="tut-step">
       <div class="num">3</div>
       <div class="body">
-        <h3>Crie a automação diária</h3>
-        <p>É isso que faz o lock screen se atualizar sozinho. No app <strong>Atalhos</strong>:</p>
-        <ol>
-          <li>Abra a aba <span class="kbd">Automação</span> (no rodapé).</li>
-          <li>Toque em <span class="kbd">+</span> (canto superior direito) — abre a tela <span class="kbd">Nova Automação</span>.</li>
-          <li>Escolha <span class="kbd">Hora do Dia</span>, defina <span class="kbd">00:05</span> e <span class="kbd">Diariamente</span>. Avance.</li>
-          <li>Adicione a ação <span class="kbd">Executar Atalho</span> e selecione <span class="kbd">Atualizar Wallpaper trak</span>.</li>
-          <li>Deixe ligado <span class="kbd">Executar Imediatamente</span> (sem perguntar antes) e conclua.</li>
-        </ol>
-        <p class="muted">Por que 00:05? Assim, logo depois da meia-noite, seu lock screen já reflete o novo dia.</p>
+        <h3>Teste agora</h3>
+        <p>Não espere até a meia-noite para saber se deu certo. No app <strong>Atalhos</strong>, rode o <strong>trak Wallpaper</strong> uma vez: no iOS 27, toque no ▶ do cartão; no iOS 26, toque no cartão. Na primeira vez, o iPhone pode pedir permissão: autorize.</p>
+        <p>Depois, vá para a <strong>tela de bloqueio</strong> e confira: o seu trak deve estar lá.</p>
       </div>
     </div>
 
@@ -127,9 +133,23 @@
     <div class="tut-step">
       <div class="num">4</div>
       <div class="body">
-        <h3>Teste agora</h3>
-        <p>Não espere até a meia-noite para saber se deu certo. Abra o atalho <strong>Atualizar Wallpaper trak</strong> e toque para rodá-lo uma vez. Na primeira execução, o iPhone pode pedir permissão para alterar o papel de parede — autorize.</p>
-        <p>Depois, vá para a <strong>tela de bloqueio</strong> e confira: seu calendário de hábitos deve estar lá. A partir daqui, ele se atualiza sozinho toda noite enquanto você dorme.</p>
+        <h3>Ligue a automação</h3>
+        <p>É isso que faz a tela de bloqueio mudar sozinha.</p>
+        <p><strong>No iOS 27</strong>, a automação já vem dentro do atalho, mas chega desligada:</p>
+        <ol>
+          <li>No app <strong>Atalhos</strong>, abra o trak Wallpaper: toque no cartão, fora do ▶.</li>
+          <li>No topo, toque na seta ao lado de <span class="kbd">00:05</span>.</li>
+          <li>Ligue <span class="kbd">Automação</span> e deixe <span class="kbd">Notificar</span> desligado.</li>
+        </ol>
+        <p>Faça o mesmo no gatilho de baixo, o da notificação do trak: é ele que troca a tela na hora quando chega uma corrida. Gatilho desligado mostra o aviso “A automação está desativada”.</p>
+        <p><strong>No iOS 26</strong>, você cria a automação:</p>
+        <ol>
+          <li>No app <strong>Atalhos</strong>, abra a aba <span class="kbd">Automação</span> e crie uma nova.</li>
+          <li>Escolha <span class="kbd">Hora do Dia</span>, <span class="kbd">00:05</span>, <span class="kbd">Diariamente</span>.</li>
+          <li>Na mesma tela, marque <span class="kbd">Executar Imediatamente</span>, deixe <span class="kbd">Notificar Quando Executar</span> desligado e toque em <span class="kbd">Seguinte</span>.</li>
+          <li>Escolha o atalho <span class="kbd">trak Wallpaper</span>. Se aparecer <span class="kbd">OK</span>, toque.</li>
+        </ol>
+        <p class="muted">Por que 00:05? Para o seu iPhone já acordar com o dia novo.</p>
       </div>
     </div>
 
@@ -137,17 +157,20 @@
 
     <h2>Deu algo errado?</h2>
     <div class="note">
-      <p><strong>O wallpaper não mudou.</strong> Rode o atalho manualmente uma vez (Passo 4). Se o iPhone pediu permissão e você negou, vá em Ajustes › trak / Atalhos e libere o acesso.</p>
-      <p><strong>A automação não dispara.</strong> Confira na aba Automação se ela está ativada e com “Executar Imediatamente” ligado — senão o iPhone só manda uma notificação em vez de trocar o papel de parede.</p>
-      <p style="margin-bottom:0;"><strong>Renomeei o atalho sem querer.</strong> Renomeie de volta para <em>Atualizar Wallpaper trak</em> ou reinstale pelo link do Passo 2 e refaça a automação.</p>
+      <p><strong>O wallpaper não mudou, ou mudou o errado.</strong> No app Atalhos, abra o trak Wallpaper para editar (no iOS 27, toque no cartão, fora do ▶; no iOS 26, nos ···). Na ação que define a imagem de fundo, toque no nome do wallpaper e escolha o de foto, o do Passo 1. Rode de novo.</p>
+      <p><strong>Não muda sozinho de noite.</strong> Confira se a automação está ligada (Passo 4). No iOS 26, ela também precisa estar em “Executar Imediatamente”; senão, o iPhone só manda um aviso e espera você confirmar.</p>
+      <p style="margin-bottom:0;"><strong>Renomeei o atalho sem querer.</strong> Volte o nome para <em>trak Wallpaper</em>, ou apague o renomeado, instale de novo pelo link do Passo 2 e ligue a automação outra vez (Passo 4).</p>
     </div>
+
+    <h2>Já usava o atalho antigo?</h2>
+    <p>Se o seu se chama “Atualizar Wallpaper trak”, a automação da noite continua funcionando. O que para é o botão do app que roda o atalho na hora e o controle da Central de Controle. Para trocar: instale o novo (Passo 2) e, no wallpaper, escolha o que já mostra o seu trak. Teste, ligue a automação nova e só então apague a automação e o atalho antigos. Se o app pedir para reinstalar o atalho, faça o mesmo, ainda que o seu já se chame trak Wallpaper.</p>
 
     <p style="margin-top:32px;">Ainda travado? Escreve pra <a href="mailto:contato@trakapp.com.br">contato@trakapp.com.br</a> que eu te ajudo.</p>
   </main>
 
   <footer class="site"><div class="container inner">
     <div>
-      <div class="links"><a href="/#como">Como funciona</a><a href="/configurar">Configurar</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/acessibilidade">Acessibilidade</a></div>
+      <div class="links"><a href="/#como">Como funciona</a><a href="/configurar">Configurar</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/imprensa">Imprensa</a><a href="/acessibilidade">Acessibilidade</a></div>
       <div style="margin-top:14px;">Contato: <a href="mailto:contato@trakapp.com.br">contato@trakapp.com.br</a></div>
     </div>
     <div class="copy">© 2026 trak · feito por Tiago Villas</div>

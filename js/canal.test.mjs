@@ -34,6 +34,7 @@ const check = (nome, real, esperado) => {
 check('?c=pin vira pinterest', run('?c=pin').ct, 'pinterest')
 check('?c=yt vira youtube', run('?c=yt').ct, 'youtube')
 check('?c=x vira twitter', run('?c=x').ct, 'twitter')
+check('?c=share vira share', run('?c=share').ct, 'share')
 check('sem parametro fica LP', run('').ct, 'LP')
 check('canal desconhecido fica LP', run('?c=hackerman').ct, 'LP')
 check('injecao de & nao vaza', run('?c=pin%26ct%3Devil').ct, 'LP')

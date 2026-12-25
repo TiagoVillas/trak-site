@@ -2,43 +2,51 @@
 
 > trak é um app de acompanhamento de hábitos para iPhone (iOS 26+) que transforma
 > seu progresso em um calendário visual exibido no wallpaper do lock screen. Cada
-> hábito concluído acende uma célula; ao longo do ano, o calendário ganha forma.
-> Interface em português (pt-BR) e inglês. Desenvolvido por Tiago Villas. Versão atual: 1.1.0 (6 de setembro de 2026).
+> dia é uma célula, mais forte quanto mais hábitos você cumpre; ao longo do ano, o calendário ganha forma.
+> Interface em sete idiomas: português do Brasil e de Portugal, inglês, espanhol, francês,
+> italiano e alemão. Desenvolvido por Tiago Villas. Versão atual: 2.0.1 (2 de dezembro de 2026).
 
 ## Como funciona
 
-- Você marca um hábito como feito no app e isso acende uma célula no calendário do ano.
+- Você marca um hábito como feito no app e o dia ganha cor no calendário do ano.
 - O trak gera uma imagem (wallpaper) desse calendário, com modos e paletas diferentes.
 - Um atalho do app Atalhos (Apple Shortcuts) coloca essa imagem no lock screen e a
   atualiza automaticamente toda noite, via uma automação diária (Hora do Dia, 00:05).
 - Recursos como sequências (streaks) ficam sempre à vista na tela de bloqueio.
-- Desde a 1.1.0: a própria foto do usuário pode ser o fundo do wallpaper (com o progresso
+- A própria foto do usuário pode ser o fundo do wallpaper (com o progresso
   por cima), e há widgets de tela inicial e de bloqueio em vários estilos.
+- Desde a 2.0: também serve para parar um hábito (contador de dias sem, recorde, próximo
+  marco; uma recaída não apaga o histórico), para corrida (marca o hábito sozinho a partir
+  do Apple Saúde e desenha a forma da rota, sem mapa nem localização) e para contagem
+  regressiva até uma data.
 
 ## Páginas
 
 - [Início](https://trakapp.com.br/): visão geral do app, download e perguntas frequentes.
 - [Configurar](https://trakapp.com.br/configurar): tutorial passo a passo para pôr o
-  calendário de hábitos no lock screen (instalar o atalho, criar a automação e testar).
+  calendário de hábitos no lock screen (foto na tela de bloqueio, atalho, teste e automação).
 - [Hábitos na tela de bloqueio](https://trakapp.com.br/habitos-na-tela-de-bloqueio):
   por que ver o progresso na tela de bloqueio funciona (gatilhos visuais, fricção).
 - [Rastreador de hábitos para iPhone](https://trakapp.com.br/rastreador-de-habitos-iphone):
   guia de critérios para escolher um app de hábitos e onde o trak se encaixa.
 - [Privacidade](https://trakapp.com.br/privacidade): política de privacidade (LGPD).
 - [Termos](https://trakapp.com.br/termos): termos de uso e detalhes da assinatura trak Pro.
+- [Acessibilidade](https://trakapp.com.br/acessibilidade): o que funciona, o que ainda não funciona e
+  como foi testado.
 - [Imprensa](https://trakapp.com.br/imprensa): kit de imprensa com fatos, screenshots 1.1.0 e logo.
 
 ## Fatos
 
 - Plataforma: iPhone, iOS 26 ou mais recente. Não há versão Android no momento.
-- Modelo de negócio: assinatura "trak Pro" (mensal e anual, com 7 dias de teste grátis
-  no mensal e 14 dias no anual), via App Store. Plano grátis: até 2 hábitos e 2 estilos de wallpaper.
-- Estilos de wallpaper: Calendário do ano, Mês a mês, Vida em semanas, Consistência,
-  Semestre, Pulso, Espiral e Número da sequência. Paletas: Brasa, Maré, Musgo, a Coleção
-  (Lavanda, Aurora, Âmbar, Carvão) e personalizada. Foto de fundo e Coleção são recursos Pro.
+- Modelo de negócio: assinatura "trak Pro", via App Store. No Brasil, R$ 39,90 por ano, com
+  14 dias de teste grátis na primeira assinatura, ou R$ 9,90 por mês. Nos Estados
+  Unidos, US$ 19,99 por ano ou US$ 2,99 por mês. Conta nova precisa da assinatura para usar o app.
+- Estilos de wallpaper: Ano em dias, Mês a mês, Semestre, Vida em semanas, Consistência,
+  Streak em número, Pulso, Espiral, Parar, Corrida e Contagem regressiva. Paletas: Brasa, Maré, Musgo, a Coleção
+  (Lavanda, Aurora, Âmbar, Carvão) e personalizada.
 - Privacidade: dados sincronizados de forma privada (infraestrutura Supabase); não há
   venda de dados nem publicidade de terceiros.
-- Atalho oficial: "Atualizar Wallpaper trak" (não deve ser renomeado).
+- Atalho oficial: "trak Wallpaper" (não deve ser renomeado).
 - Contato: contato@trakapp.com.br
 
 ## English
